@@ -20,12 +20,12 @@ const plexMono = IBM_Plex_Mono({
 });
 
 const description =
-  "Portfolio of Vishvanath Naik, featuring work across marketing, operations, growth strategy, analytics and AI.";
+  "The World We Build: a newsletter and essays by Vishvanath Naik on sustainability, systems, economics and human behaviour.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vishvanathnaik.com"),
   title: {
-    default: "Vishvanath Naik — Marketing, Operations & Growth",
+    default: "Vishvanath Naik — The World We Build",
     template: "%s — Vishvanath Naik",
   },
   description,
@@ -33,13 +33,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://vishvanathnaik.com",
-    title: "Vishvanath Naik — Marketing, Operations & Growth",
+    title: "Vishvanath Naik — The World We Build",
     description,
     siteName: "Vishvanath Naik",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vishvanath Naik — Marketing, Operations & Growth",
+    title: "Vishvanath Naik — The World We Build",
     description,
   },
   icons: { icon: "/icon.svg" },
@@ -53,6 +53,8 @@ const personJsonLd = {
   image: "https://vishvanathnaik.com/profile-photo.png",
   homeLocation: { "@type": "Place", name: "Berlin, Germany" },
   knowsAbout: [
+    "Sustainability",
+    "Energy",
     "Marketing",
     "Growth strategy",
     "Operations",

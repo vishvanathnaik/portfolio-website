@@ -53,7 +53,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="border-y border-line bg-[#efede7] py-20 md:py-28" aria-labelledby="approach">
+      <section className="border-y border-line bg-mint py-20 md:py-28" aria-labelledby="approach">
         <div className="container-shell">
           <Reveal>
             <SectionHeading id="approach" label="How I work" title="A simple approach to ambiguous business problems." />

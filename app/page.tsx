@@ -1,119 +1,141 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
-import { BlogCard } from "@/components/blog-card";
-import { ButtonLink } from "@/components/button-link";
-import { CapabilityGroups } from "@/components/capability-groups";
-import { ContactLinks } from "@/components/contact-links";
-import { ExperienceTimeline } from "@/components/experience-timeline";
-import { ProjectCard } from "@/components/project-card";
+import { HeroLandscape } from "@/components/illustrations";
+import { PieceCard } from "@/components/piece-card";
 import { Reveal } from "@/components/reveal";
-import { SectionHeading } from "@/components/section-heading";
-import { blogPosts } from "@/data/blog-posts";
-import { featuredProjects } from "@/data/projects";
+import { SubscribeBox } from "@/components/subscribe-box";
+import { essays, issues, newsletter } from "@/data/writing";
 
 export default function Home() {
+  const latest = issues.at(0);
+  const essay = essays.at(0);
+
   return (
     <>
-      <section className="container-shell flex min-h-[calc(100svh-5rem)] flex-col justify-center py-20 md:py-28">
-        <Reveal>
-          <p className="eyebrow mb-7 text-olive">Vishvanath Naik · Portfolio</p>
-          <h1 className="text-balance max-w-5xl text-[clamp(2.5rem,7vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.055em]">
-            I study customers, systems and markets—and turn those insights into practical growth strategies.
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">
-            Chemical engineering graduate with experience across program management, customer research and operations. Currently building at the intersection of marketing, analytics and AI.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <ButtonLink href="/projects">View selected work</ButtonLink>
-            <ButtonLink href="/resume" variant="secondary">View résumé</ButtonLink>
-          </div>
-          <p className="mt-12 flex items-center gap-3 font-mono text-xs text-muted sm:text-sm">
-            <span className="h-2 w-2 rounded-full bg-olive" aria-hidden="true" />
-            Based in Berlin · Open to full-time opportunities
-          </p>
-        </Reveal>
+      <section className="relative overflow-hidden bg-forest text-paper">
+        <div className="container-shell grid items-center gap-10 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+          <Reveal>
+            <p className="eyebrow text-lime">A newsletter by Vishvanath Naik</p>
+            <h1 className="mt-6 text-balance text-[clamp(2.6rem,6.5vw,5.75rem)] font-medium leading-[1] tracking-[-0.05em]">
+              Sustainability is a systems problem. Let&apos;s think it through.
+            </h1>
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-paper/80 md:text-xl md:leading-9">
+              <strong className="font-medium text-paper">{newsletter.name}</strong> is about the systems, money and habits that decide what kind of world we end up with. One idea per issue, with pictures.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              {latest && (
+                <Link
+                  href={`/newsletter/${latest.slug}`}
+                  className="inline-flex min-h-12 items-center gap-3 rounded-full bg-lime px-6 font-mono text-sm font-medium text-forest transition-colors hover:bg-paper"
+                >
+                  Read issue {latest.number} <ArrowUpRight />
+                </Link>
+              )}
+              <a
+                href={newsletter.subscribeHref}
+                className="inline-flex min-h-12 items-center gap-3 rounded-full border border-paper/40 px-6 font-mono text-sm font-medium transition-colors hover:border-paper"
+              >
+                Subscribe by email <ArrowUpRight />
+              </a>
+            </div>
+          </Reveal>
+          <HeroLandscape className="mx-auto h-auto w-full max-w-md lg:max-w-none" />
+        </div>
       </section>
 
-      <section className="border-y border-line bg-[#efede7] py-24 md:py-32" aria-labelledby="selected-work">
+      {latest && (
+        <section className="container-shell py-20 md:py-28" aria-labelledby="latest-issue">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow text-leaf">Latest issue</p>
+                <h2 id="latest-issue" className="mt-3 text-3xl font-medium tracking-[-0.03em] md:text-4xl">Fresh from the newsletter</h2>
+              </div>
+              <Link href="/newsletter" className="editorial-link font-mono text-sm font-medium">
+                All issues <ArrowUpRight />
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <div className="mt-10">
+              <PieceCard piece={latest} href={`/newsletter/${latest.slug}`} kicker={`Issue ${latest.number}`} />
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      <section className="bg-mint py-20 md:py-28" aria-labelledby="format">
         <div className="container-shell">
           <Reveal>
-            <SectionHeading
-              id="selected-work"
-              label="01 · Selected work"
-              title="Evidence-led thinking, applied to real questions."
-              action={{ label: "View all projects", href: "/projects" }}
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-            {featuredProjects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 0.06}>
-                <ProjectCard project={project} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="container-shell py-24 md:py-32" aria-labelledby="capabilities">
-        <Reveal>
-          <SectionHeading
-            id="capabilities"
-            label="02 · Capabilities"
-            title="Connecting customer insight to commercial action."
-          />
-        </Reveal>
-        <CapabilityGroups />
-      </section>
-
-      <section className="border-y border-line bg-[#efede7] py-24 md:py-32" aria-labelledby="writing">
-        <div className="container-shell">
-          <Reveal>
-            <SectionHeading
-              id="writing"
-              label="03 · Writing"
-              title="Ideas at the intersection of engineering and business."
-              action={{ label: "Visit the blog", href: "/blog" }}
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-px overflow-hidden border border-line bg-line md:grid-cols-3">
-            {blogPosts.map((post, index) => (
-              <Reveal key={post.slug} delay={index * 0.06}>
-                <BlogCard post={post} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-night py-24 text-paper md:py-32" aria-labelledby="experience">
-        <div className="container-shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          <Reveal>
-            <SectionHeading
-              id="experience"
-              label="04 · Experience"
-              title="Learning across research, programs and frontline operations."
-              inverse
-            />
-          </Reveal>
-          <ExperienceTimeline compact />
-        </div>
-      </section>
-
-      <section className="container-shell py-24 md:py-36" aria-labelledby="contact-home">
-        <Reveal>
-          <p className="eyebrow text-olive">05 · Start a conversation</p>
-          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-            <h2 id="contact-home" className="text-balance max-w-4xl text-4xl font-medium leading-tight tracking-[-0.035em] sm:text-5xl md:text-7xl">
-              Have a role, project or problem worth exploring?
+            <p className="eyebrow text-leaf">How each issue works</p>
+            <h2 id="format" className="mt-3 max-w-3xl text-balance text-3xl font-medium leading-tight tracking-[-0.03em] md:text-5xl">
+              From one idea to something you can use this week.
             </h2>
-            <Link href="/contact" className="editorial-link w-fit font-mono text-sm font-medium">
-              Get in touch <ArrowUpRight />
-            </Link>
-          </div>
-          <div className="mt-16 border-t border-line pt-8">
-            <ContactLinks />
-          </div>
-        </Reveal>
+          </Reveal>
+          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {newsletter.format.map((step, index) => (
+              <Reveal key={step.label} delay={index * 0.05}>
+                <li className="h-full list-none rounded-3xl bg-white p-6 shadow-[0_1px_0_var(--line)]">
+                  <span className="grid h-10 w-10 place-items-center rounded-full bg-leaf font-mono text-sm text-paper">{index + 1}</span>
+                  <p className="mt-6 text-lg font-medium">{step.label}</p>
+                  <p className="mt-2 leading-7 text-muted">{step.text}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {essay && (
+        <section className="container-shell py-20 md:py-28" aria-labelledby="essay">
+          <Reveal>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow text-leaf">The founding essay</p>
+                <h2 id="essay" className="mt-3 text-3xl font-medium tracking-[-0.03em] md:text-4xl">Start with the long read</h2>
+              </div>
+              <Link href="/essays" className="editorial-link font-mono text-sm font-medium">
+                All essays <ArrowUpRight />
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <div className="mt-10">
+              <PieceCard piece={essay} href={`/essays/${essay.slug}`} kicker="Essay" />
+            </div>
+          </Reveal>
+        </section>
+      )}
+
+      <section className="border-t border-line py-20 md:py-28" aria-labelledby="writer">
+        <div className="container-shell grid items-center gap-10 md:grid-cols-[auto_1fr] md:gap-14">
+          <Image
+            src="/profile-photo.png"
+            alt="Portrait of Vishvanath Naik"
+            width={200}
+            height={200}
+            className="h-36 w-36 rounded-full object-cover ring-4 ring-mint md:h-48 md:w-48"
+          />
+          <Reveal>
+            <p className="eyebrow text-leaf">Who&apos;s writing</p>
+            <h2 id="writer" className="mt-3 max-w-3xl text-balance text-3xl font-medium leading-tight tracking-[-0.03em] md:text-4xl">
+              Hi, I&apos;m Vishvanath. I trained as a chemical engineer and now live in Berlin.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
+              My work so far has been in program management, operations and marketing. I write to understand how systems, economics and everyday behaviour shape the world we end up living in.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-6 font-mono text-sm font-medium">
+              <Link href="/about" className="editorial-link">About me <ArrowUpRight /></Link>
+              <Link href="/projects" className="editorial-link">My work <ArrowUpRight /></Link>
+              <Link href="/resume" className="editorial-link">Résumé <ArrowUpRight /></Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="container-shell pb-20 md:pb-28" aria-label="Subscribe">
+        <SubscribeBox tone="dark" />
       </section>
     </>
   );

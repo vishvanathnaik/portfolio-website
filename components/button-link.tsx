@@ -14,8 +14,8 @@ export function ButtonLink({
 }) {
   const className = `inline-flex min-h-12 items-center justify-center gap-3 border px-5 font-mono text-sm font-medium transition-colors ${
     variant === "primary"
-      ? "border-olive bg-[#dfe5d9] text-ink hover:bg-[#cfd8c7]"
-      : "border-line bg-transparent text-ink hover:border-ink"
+      ? "rounded-full border-leaf bg-leaf text-paper hover:bg-forest hover:border-forest"
+      : "rounded-full border-ink/30 bg-transparent text-ink hover:border-ink"
   }`;
 
   if (download) {

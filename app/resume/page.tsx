@@ -60,7 +60,7 @@ export default function ResumePage() {
         </Reveal>
       </section>
 
-      <section className="border-t border-line bg-[#efede7] py-20 md:py-28" aria-labelledby="resume-skills">
+      <section className="border-t border-line bg-mint py-20 md:py-28" aria-labelledby="resume-skills">
         <div className="container-shell">
           <Reveal>
             <SectionHeading id="resume-skills" label="Skills" title="A research-led commercial toolkit." />

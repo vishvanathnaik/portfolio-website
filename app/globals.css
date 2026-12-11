@@ -3,22 +3,34 @@
 @theme inline {
   --font-sans: var(--font-plex-sans);
   --font-mono: var(--font-plex-mono);
-  --color-paper: #f5f3ee;
-  --color-ink: #1e211f;
-  --color-muted: #626761;
-  --color-night: #202522;
-  --color-olive: #66735b;
-  --color-line: #d8d5ce;
+  --color-paper: #f6faf5;
+  --color-ink: #10261b;
+  --color-muted: #52665a;
+  --color-night: #0d3b2a;
+  --color-forest: #0d3b2a;
+  --color-olive: #237a47;
+  --color-leaf: #237a47;
+  --color-lime: #b9f27c;
+  --color-mint: #e6f2e8;
+  --color-sun: #f2b544;
+  --color-stone: #8fa597;
+  --color-line: #d2e3d6;
 }
 
 :root {
   color-scheme: light;
-  --paper: #f5f3ee;
-  --ink: #1e211f;
-  --muted: #626761;
-  --night: #202522;
-  --olive: #66735b;
-  --line: #d8d5ce;
+  --paper: #f6faf5;
+  --ink: #10261b;
+  --muted: #52665a;
+  --night: #0d3b2a;
+  --forest: #0d3b2a;
+  --olive: #237a47;
+  --leaf: #237a47;
+  --lime: #b9f27c;
+  --mint: #e6f2e8;
+  --sun: #f2b544;
+  --stone: #8fa597;
+  --line: #d2e3d6;
 }
 
 * {
@@ -42,8 +54,10 @@ body {
   color: var(--paper);
 }
 
-a {
-  color: inherit;
+@layer base {
+  a {
+    color: inherit;
+  }
 }
 
 button,
@@ -120,4 +134,30 @@ a {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+.prose-article p {
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
+  line-height: 1.85rem;
+}
+
+.prose-article h2 {
+  margin-top: 3.5rem;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.prose-article blockquote {
+  margin: 2rem 0 0;
+  border-left: 3px solid var(--leaf);
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  font-size: 1.35rem;
+  line-height: 1.6;
+}
+
+.prose-article figure {
+  margin: 2.75rem 0 0.5rem;
 }

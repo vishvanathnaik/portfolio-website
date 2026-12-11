@@ -33,7 +33,8 @@ pnpm build
 ## Project structure
 
 ```text
-app/          App Router pages, global styles, metadata, sitemap and robots
+app/          App Router pages (home, newsletter, essays, work), styles, metadata, sitemap
+content/      Newsletter issues and essays as Markdown, with [[illustration-id|caption]] figure markers
 components/   Reusable navigation, cards, headings, timelines and links
 data/         Structured project, experience and contact content
 public/       Static files such as the future resume.pdf

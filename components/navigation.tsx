@@ -6,10 +6,10 @@ import { useState } from "react";
 import { MenuIcon } from "./icons";
 
 const links = [
+  { label: "Newsletter", href: "/newsletter" },
+  { label: "Essays", href: "/essays" },
   { label: "Work", href: "/projects" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Resume", href: "/resume" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -21,7 +21,7 @@ export function Navigation() {
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-sm">
       <nav className="container-shell flex h-20 items-center justify-between" aria-label="Primary navigation">
         <Link href="/" className="font-mono text-base font-semibold tracking-[-0.04em] sm:text-lg" aria-label="Vishvanath Naik, home">
-          Vishvanath Naik<span className="text-olive">.</span>
+          Vishvanath Naik<span className="text-leaf">.</span>
         </Link>
         <button
           className="grid h-11 w-11 place-items-center md:hidden"
