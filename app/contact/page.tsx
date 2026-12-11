@@ -1,38 +1,31 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
-import { PageHeader } from "@/components/page-header";
-import { Reveal } from "@/components/reveal";
+import { PageIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Vishvanath Naik in Berlin for roles, projects and thoughtful business problems.",
+  description: "Contact Vishvanath Naik in Berlin about roles, projects, research collaborations or the newsletter.",
   alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
   return (
     <>
-      <PageHeader
+      <PageIntro
         label="Contact"
-        title="Let’s explore a useful question together."
-        intro="I’m open to full-time opportunities and thoughtful conversations across marketing, growth, operations, strategy, analytics and AI. The most reliable way to reach me is by email or LinkedIn."
+        title="Let's talk about a useful question."
+        intro="Roles, project work, research collaborations, or a reply to something I wrote — email or LinkedIn is the most reliable way to reach me."
       />
-      <section className="container-shell border-t border-line py-16 md:py-24">
-        <Reveal>
-          <div className="grid gap-12 md:grid-cols-[1fr_2fr]">
-            <div>
-              <p className="eyebrow text-olive">Location</p>
-              <p className="mt-3 font-mono text-lg">Berlin, Germany</p>
-            </div>
-            <div>
-              <p className="eyebrow mb-6 text-olive">Direct links</p>
-              <ContactLinks stacked />
-              <p className="mt-8 max-w-xl border-l-2 border-olive pl-4 text-sm leading-6 text-muted">
-                For roles, research collaborations or project conversations, email and LinkedIn are the best ways to reach me.
-              </p>
-            </div>
-          </div>
-        </Reveal>
+      <section className="container-shell grid gap-12 border-t border-ink pt-8 md:grid-cols-[16rem_1fr] md:gap-16">
+        <div>
+          <p className="eyebrow text-forest">Location</p>
+          <p className="font-display mt-2 text-2xl">Berlin, Germany</p>
+          <p className="mt-6 text-[0.95rem] leading-7 text-muted">
+            Working with a team? See <Link href="/services" className="underline-link text-ink">services</Link>.
+          </p>
+        </div>
+        <ContactLinks stacked />
       </section>
     </>
   );

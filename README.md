@@ -1,6 +1,6 @@
 # Vishvanath Naik — Portfolio website
 
-Version 1 of a content-first professional portfolio for work across marketing, growth, operations, strategy, analytics and AI.
+Personal editorial platform: case studies, essays, field notes, a systems lab and a bilingual newsletter. Content lives in Markdown; no database.
 
 ## Technology
 
@@ -8,7 +8,8 @@ Version 1 of a content-first professional portfolio for work across marketing, g
 - React 19 and TypeScript
 - Tailwind CSS 4
 - Framer Motion for restrained reveal transitions
-- Next.js font optimisation with IBM Plex Sans and IBM Plex Mono
+- Self-hosted fonts (Fontsource): Newsreader, IBM Plex Sans, IBM Plex Mono
+- Markdown content via unified/remark
 - Vercel-ready deployment configuration
 
 ## Local development
@@ -33,47 +34,32 @@ pnpm build
 ## Project structure
 
 ```text
-app/          App Router pages, global styles, metadata, sitemap and robots
-components/   Reusable navigation, cards, headings, timelines and links
-data/         Structured project, experience and contact content
-public/       Static files such as the future resume.pdf
+app/          Routes, metadata, RSS, sitemap, OG images, newsletter API
+components/   Header, footer, list rows, filters, article view, newsletter form, analytics
+content/      All writing, notes, case studies, lab entries, reading, newsletter issues (Markdown)
+content/_templates/  Copy-and-fill templates
+data/         Site config, experience, legal details
+lib/          Content loader, Markdown renderer, OG image helper
+docs/         PUBLISHING.md and DEPLOYMENT.md
 ```
 
-## Editing portfolio content
+Planning docs: `REDESIGN_PLAN.md`, `INFORMATION_ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `CONTENT_MODEL.md`, `IMPLEMENTATION_LOG.md`.
 
-- Update project cards in `data/projects.ts`.
-- Update experience placeholders in `data/experience.ts` only with verified titles, dates and achievements.
-- Replace email, LinkedIn and GitHub placeholders in `data/site.ts`.
-- Update the professional narrative in `app/about/page.tsx`.
-- Update education and certification placeholders in `app/resume/page.tsx`.
+## Publishing
 
-## Adding a project
-
-Add an object to the `projects` array in `data/projects.ts`. Use one primary `category`, one or more filter `tags`, a unique URL-safe `slug`, a concise problem statement and a short list of methods. Set `featured: true` to include it on the homepage.
-
-When a full case study is ready, add a route at `app/projects/[slug]/page.tsx` and change the card link from the current anchored placeholder.
-
-## Adding the résumé
-
-Place the verified PDF at `public/resume.pdf`. The résumé page and production build work without this file; until it is added, the page clearly labels the download as a placeholder.
+See [`docs/PUBLISHING.md`](docs/PUBLISHING.md). In short: add a Markdown file to `content/`, set `status: "published"`, push.
 
 ## Deploying to Vercel
 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project** and import `portfolio-website`.
-3. Keep the detected Next.js settings and deploy. No environment variables are required.
+3. Keep the detected Next.js settings and deploy. Environment variables are optional — see `.env.example` and `docs/DEPLOYMENT.md`.
 4. In **Project Settings → Domains**, add `vishvanathnaik.com` and `www.vishvanathnaik.com`.
 5. Make the root domain canonical and configure `www` to redirect to it.
 6. Add only the DNS records Vercel displays for the project; verify them before changing Porkbun DNS.
 
 Typical Vercel records are an `A` record for `@` pointing to `76.76.21.21` and a `CNAME` for `www` pointing to `cname.vercel-dns.com`, but Vercel may issue project-specific values. The dashboard values are authoritative.
 
-## Content still needed
+## Outstanding
 
-- Verified experience titles, dates, responsibilities and outcomes
-- Education institution, degree details and dates
-- Certifications
-- Final email address, LinkedIn URL and GitHub URL
-- Final résumé PDF
-- Evidence and source material for each full case study
-- Optional social preview image
+See `IMPLEMENTATION_LOG.md`.
