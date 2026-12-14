@@ -41,8 +41,8 @@ type Body = {
   page?: unknown;
 };
 
-function json(ok: boolean, message: string, status = 200) {
-  return NextResponse.json({ ok, message }, { status });
+function json(ok: boolean, message: string, status = 200, extra: Record<string, unknown> = {}) {
+  return NextResponse.json({ ok, message, ...extra }, { status });
 }
 
 export async function POST(request: Request) {
@@ -77,7 +77,7 @@ export async function POST(request: Request) {
 
   if (!apiKey || !templateId || !listEn) {
     console.warn("[newsletter] Brevo is not configured; signup not stored.", { source });
-    return json(false, "The newsletter isn't open for signups yet — please check back soon.", 503);
+    return json(false, "Form signups aren't switched on yet. You can subscribe by email instead:", 503, { fallback: "mailto" });
   }
 
   const includeListIds = language === "de" ? [listDe || listEn] : language === "both" ? [listEn, listDe].filter(Boolean) : [listEn];

@@ -1,5 +1,14 @@
 # Implementation log
 
+## 14 Dec 2026 — merged with the 11 Dec "The World We Build" commit and published
+
+- `main` had moved on (c10b5bd: first essay, Newsletter Issue 1, publication name, six SVG illustrations). Merged it into this design instead of overwriting it.
+- Essay → `content/writing/the-world-we-build.md`; Issue 1 → `content/newsletter/issue-1-there-is-no-such-place-as-away.md` (text unchanged).
+- `[[illustration-id|caption]]` markers now render the original SVGs (`components/rich-body.tsx`, `components/illustrations.tsx`).
+- Newsletter name set to **The World We Build**, with the five-part issue format on /newsletter.
+- `/essays` and `/essays/:slug` redirect to `/writing`.
+- Until Brevo is configured, the signup form offers the email (mailto) signup as a fallback.
+
 ## 11 Dec 2026 — branch `redesign/editorial-platform`
 
 ### Done
@@ -31,7 +40,6 @@
 4. **GA4 ID / Search Console** verification.
 5. **Résumé PDF** — `public/resume.pdf` is the old one; replace if outdated (Wolt end date, new projects).
 6. **Review wording** of new case-study pages (Wolt, Rupeek, Outlet, Marketplace, ANN) — especially whether Wolt figures are fine to publish, and missing years for Marketplace and celebrity-endorsement research.
-7. **Publication name** for the newsletter — intentionally not chosen (needs brand research and availability checks).
 8. **Photography** — optional `image` field exists; no stock photos were added.
 9. **Deploy decision** — confirm which repo/Vercel project serves the live domain before merging.
 

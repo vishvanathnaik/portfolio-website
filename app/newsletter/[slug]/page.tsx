@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { articlePath } from "@/components/article-view";
 import { NewsletterSignup } from "@/components/newsletter-signup";
-import { Breadcrumb, GrowthBadge, Prose } from "@/components/ui";
+import { RichBody } from "@/components/rich-body";
+import { Breadcrumb, GrowthBadge } from "@/components/ui";
 import { formatDate, getArticles, getIssue, getIssues, getNotes } from "@/lib/content";
-import { renderMarkdown } from "@/lib/markdown";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,7 +26,6 @@ export default async function IssuePage({ params }: Props) {
   const { slug } = await params;
   const issue = getIssue(slug);
   if (!issue) notFound();
-  const html = await renderMarkdown(issue.body);
   const articles = [...getArticles("en"), ...getArticles("de")];
   const features = issue.features.map((s) => articles.find((a) => a.slug === s && a.lang === issue.lang) ?? articles.find((a) => a.slug === s)).filter(Boolean);
   const notes = issue.notes.map((s) => getNotes().find((n) => n.slug === s)).filter(Boolean);
@@ -38,7 +37,7 @@ export default async function IssuePage({ params }: Props) {
       <h1 className="font-display mt-3 max-w-3xl text-balance text-[clamp(2.3rem,5vw,4rem)] leading-[1.05]">{issue.title}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{issue.intro}</p>
       <div className="mt-10 border-t border-ink pt-8">
-        <Prose html={html} lang={issue.lang} />
+        <RichBody markdown={issue.body} lang={issue.lang} />
       </div>
 
       {features.length > 0 && (

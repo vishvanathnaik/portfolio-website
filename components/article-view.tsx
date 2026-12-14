@@ -3,10 +3,11 @@ import Link from "next/link";
 import { ReadDepth } from "./analytics";
 import { NewsletterSignup } from "./newsletter-signup";
 import { ShareLinks } from "./share-links";
-import { Breadcrumb, JsonLd, Prose, TagList } from "./ui";
+import { RichBody } from "./rich-body";
+import { Breadcrumb, JsonLd, TagList } from "./ui";
 import { absoluteUrl, categorySlug, site } from "@/data/site";
 import { formatDate, getRelatedArticles, getTranslation, type Article } from "@/lib/content";
-import { extractHeadings, renderMarkdown } from "@/lib/markdown";
+import { extractHeadings } from "@/lib/markdown";
 
 export function articlePath(article: Pick<Article, "slug" | "lang">) {
   return article.lang === "de" ? `/de/writing/${article.slug}` : `/writing/${article.slug}`;
@@ -19,7 +20,6 @@ const copy = {
 
 export async function ArticleView({ article }: { article: Article }) {
   const t = copy[article.lang];
-  const html = await renderMarkdown(article.body);
   const headings = extractHeadings(article.body);
   const related = getRelatedArticles(article);
   const translation = getTranslation(article);
@@ -73,7 +73,7 @@ export async function ArticleView({ article }: { article: Article }) {
 
       <div className="container-shell mt-12 grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
         <div>
-          <Prose html={html} lang={article.lang} />
+          <RichBody markdown={article.body} lang={article.lang} />
 
           {article.references.length > 0 && (
             <section className="mt-16 max-w-2xl border-t border-ink pt-6" aria-labelledby="references">

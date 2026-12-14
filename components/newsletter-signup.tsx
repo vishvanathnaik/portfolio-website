@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import { trackEvent } from "./analytics";
+import { newsletter } from "@/data/site";
 
 type State = "idle" | "submitting" | "success" | "error";
 
@@ -18,6 +19,7 @@ export function NewsletterSignup({
   const id = useId();
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
+  const [fallback, setFallback] = useState(false);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,6 +27,7 @@ export function NewsletterSignup({
     const data = new FormData(form);
     setState("submitting");
     setMessage("");
+    setFallback(false);
     try {
       const response = await fetch("/api/newsletter/subscribe", {
         method: "POST",
@@ -39,7 +42,8 @@ export function NewsletterSignup({
           page: window.location.pathname,
         }),
       });
-      const result = (await response.json()) as { ok: boolean; message: string };
+      const result = (await response.json()) as { ok: boolean; message: string; fallback?: string };
+      if (result.fallback === "mailto") setFallback(true);
       if (!response.ok || !result.ok) throw new Error(result.message);
       setState("success");
       setMessage(result.message);
@@ -143,6 +147,14 @@ export function NewsletterSignup({
 
       <p id={`${id}-status`} aria-live="polite" className={`mt-3 min-h-5 text-sm ${state === "error" ? (dark ? "text-[#f0c9b0]" : "text-clay") : muted}`}>
         {state === "error" ? message : ""}
+        {state === "error" && fallback && (
+          <>
+            {" "}
+            <a href={newsletter.mailtoHref} className="underline-link font-medium">
+              Email me to subscribe
+            </a>
+          </>
+        )}
       </p>
     </form>
   );

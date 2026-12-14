@@ -86,3 +86,18 @@ export function categorySlug(category: string) {
 export function absoluteUrl(path = "/") {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+export const newsletter = {
+  name: "The World We Build",
+  tagline: "A newsletter about the systems, money and habits that decide what kind of world we end up with.",
+  /** Used while Brevo isn't configured: readers can subscribe by email. */
+  mailtoHref:
+    "mailto:naik.vishvanath.17@gmail.com?subject=Subscribe%20to%20The%20World%20We%20Build&body=Hi%20Vishvanath%2C%20please%20add%20me%20to%20the%20newsletter.",
+  format: [
+    { label: "The idea", text: "One idea, explained simply." },
+    { label: "The question", text: "The question it raises." },
+    { label: "Looking closer", text: "What's really going on underneath." },
+    { label: "What works", text: "A real example of it done well." },
+    { label: "Try this", text: "Something small you can use this week." },
+  ],
+};

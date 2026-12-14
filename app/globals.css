@@ -24,6 +24,11 @@
   --forest: #1f3d2b;
   --sage: #8a9a7b;
   --line: #dad3c4;
+  /* Illustration palette (used by components/illustrations.tsx) */
+  --leaf: #2e5440;
+  --sun: #c98a3c;
+  --stone: #8a9a7b;
+  --lime: #dce3d3;
 }
 
 * {

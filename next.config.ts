@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       { source: "/notes/:slug", destination: "/field-notes/:slug", permanent: true },
       { source: "/mind-map", destination: "/field-notes", permanent: true },
       { source: "/lab", destination: "/systems-lab", permanent: true },
+      { source: "/essays", destination: "/writing", permanent: true },
+      { source: "/essays/:slug", destination: "/writing/:slug", permanent: true },
     ];
   },
   async headers() {

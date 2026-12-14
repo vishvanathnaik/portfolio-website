@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { footerColumns, site, siteLinks } from "@/data/site";
+import { footerColumns, newsletter, site, siteLinks } from "@/data/site";
 import { NewsletterSignup } from "./newsletter-signup";
 import { ConsentSettingsButton } from "./consent-settings-button";
 
@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="mt-24 bg-forest text-paper md:mt-32">
       <div className="container-shell grid gap-14 py-16 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-24">
         <div>
-          <p className="eyebrow text-sage-light/80">The weekly letter</p>
+          <p className="eyebrow text-sage-light/80">{newsletter.name} · weekly newsletter</p>
           <h2 className="font-display mt-4 max-w-md text-balance text-3xl leading-tight md:text-4xl">
             Sustainability, systems and slower living — in English and German.
           </h2>

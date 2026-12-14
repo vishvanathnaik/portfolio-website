@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NewsletterSignup } from "@/components/newsletter-signup";
+import { newsletter } from "@/data/site";
 import { formatDate, getIssues } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Newsletter",
+  title: "The World We Build — Newsletter",
   description:
-    "A weekly letter in English and German on climate and sustainability innovation, sustainable business, mindfulness, conscious living, psychology and philosophy.",
+    "The World We Build: a weekly newsletter in English and German about the systems, money and habits that decide what kind of world we end up with.",
   alternates: { canonical: "/newsletter" },
 };
 
@@ -25,12 +26,11 @@ export default function NewsletterPage() {
     <>
       <section className="container-shell grid gap-14 pb-16 pt-16 md:pt-24 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
         <div>
-          <p className="eyebrow text-forest">The weekly letter · English & Deutsch</p>
-          <h1 className="font-display mt-5 max-w-3xl text-balance text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.04]">
-            Sustainability, systems and slower living — once a week.
-          </h1>
-          <p className="text-pretty mt-6 max-w-xl text-lg leading-8 text-muted md:text-xl md:leading-9">
-            For curious, innovation-minded readers in Germany and across Europe. One considered email a week: what’s moving in climate and sustainable business, and how to live a little more consciously while it does.
+          <p className="eyebrow text-forest">Newsletter · weekly · English & Deutsch</p>
+          <h1 className="font-display mt-5 max-w-3xl text-balance text-[clamp(2.75rem,6vw,5rem)] leading-[1.02]">{newsletter.name}</h1>
+          <p className="text-pretty mt-6 max-w-xl font-display text-2xl leading-snug text-forest md:text-[1.7rem]">{newsletter.tagline}</p>
+          <p className="text-pretty mt-6 max-w-xl text-lg leading-8 text-muted">
+            For curious, innovation-minded readers in Germany and across Europe. Each issue takes a single idea, asks a question about it, and follows it through to something you can actually use.
           </p>
           <p className="mt-6 max-w-xl text-[0.95rem] leading-7 text-muted">
             Written in English; German editions follow as translations are ready. Choose either — or both.
@@ -43,6 +43,19 @@ export default function NewsletterPage() {
             <NewsletterSignup variant="full" source="newsletter-page" />
           </div>
         </div>
+      </section>
+
+      <section className="container-shell pb-16" aria-labelledby="format">
+        <h2 id="format" className="eyebrow border-t border-ink pt-5 text-forest">How every issue works</h2>
+        <ol className="mt-6 grid gap-px border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          {newsletter.format.map((step, i) => (
+            <li key={step.label} className="bg-paper py-5 sm:p-5">
+              <p className="font-mono text-[0.7rem] text-forest">0{i + 1}</p>
+              <p className="font-display mt-2 text-xl">{step.label}</p>
+              <p className="mt-1 text-[0.95rem] leading-6 text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="border-y border-line bg-paper-deep py-16 md:py-20" aria-labelledby="themes">
