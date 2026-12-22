@@ -5,12 +5,12 @@
  */
 export const legal = {
   name: "Vishvanath Naik",
-  street: "",
-  city: "",
+  street: "Barnimstraße 38",
+  city: "10249 Berlin",
   country: "Germany",
   email: "naik.vishvanath.17@gmail.com",
   phone: "",
-  updated: "11 December 2026",
+  updated: "22 December 2026",
 };
 
 export const legalComplete = Boolean(legal.street && legal.city);
