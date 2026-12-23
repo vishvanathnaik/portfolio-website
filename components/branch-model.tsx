@@ -79,9 +79,9 @@ export function BranchModel({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
       <figcaption className={`mt-6 text-sm leading-6 ${quiet}`}>
         {waiting > 0
-          ? `Each loan takes a machine about 2 hours, so the ${waiting} amber customers wait. Add a machine.`
-          : "Five machines, 25 customers. This is where the branches ended up."}{" "}
-        The 15 and 25 are the real before and after per branch at Rupeek. The split per machine is simple arithmetic from those.
+          ? `Each loan takes a machine about 2 hours, so ${waiting} customers wait. Add a machine.`
+          : "Five machines, nobody waiting. That’s what we rolled out."}{" "}
+        15 and 25 are the real before and after. Five loans per machine is my arithmetic.
       </figcaption>
     </figure>
   );

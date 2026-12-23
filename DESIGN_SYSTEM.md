@@ -27,6 +27,7 @@ model of the Rupeek branch expansion, and amber always marks the step that sets 
 ## Components
 
 - `BranchModel`: the 3, 4 or 5 machine model on the home page and the Rupeek case study.
+- `case-figures.tsx`: one small working model per main case study (picking, dock time, Guyana trigger). Every number is from the case study or stated as arithmetic.
 - `CareerTimeline`: jobs to scale on one axis, from `data/experience.ts`.
 - `ExperienceList`: work history with a filter by hiring area.
 - `BeforeAfter` / `MetricGrid`: before and after bars on one scale.

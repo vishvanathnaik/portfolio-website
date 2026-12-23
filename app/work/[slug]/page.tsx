@@ -4,8 +4,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
-import { BranchModel } from "@/components/branch-model";
-import { Breadcrumb, EvidenceBoundary, JsonLd, MetricGrid, Prose, TagList } from "@/components/ui";
+import { CaseFigure } from "@/components/case-figures";
+import { Breadcrumb, EvidenceBoundary, JsonLd, MetricGrid, MetricList, Prose, TagList } from "@/components/ui";
 import { absoluteUrl, site } from "@/data/site";
 import { getWork, getWorkItem } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
@@ -30,6 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Case studies with their own interactive figure in components/case-figures.tsx. */
+const figureSlugs = ["rupeek-branch-expansion", "wolt-peak-hour-picking", "last-mile-delivery", "guyana-economic-transformation"];
+
 function fileExists(href: string) {
   return fs.existsSync(path.join(process.cwd(), "public", href));
 }
@@ -39,12 +42,16 @@ export default async function WorkItemPage({ params }: Props) {
   const item = getWorkItem(slug);
   if (!item) notFound();
 
+  const hasFigure = figureSlugs.includes(item.slug);
+  // With a single figure the side column has room for the evidence note.
+  const evidenceBesideFigure = hasFigure && item.metrics.length < 2 && Boolean(item.evidence);
+  const figuresTitle = item.metrics.some((m) => m.before || m.after) ? "Key figures" : item.kind === "Model" ? "The scope" : "The context";
   const html = await renderMarkdown(item.body);
   const files = item.files.filter((f) => fileExists(f.href));
   const all = getWork();
   const index = all.findIndex((w) => w.slug === item.slug);
   const next = all[(index + 1) % all.length];
-  const related = item.related.map((s) => all.find((w) => w.slug === s)).filter((w) => w && w.slug !== item.slug);
+  const related = item.related.map((s) => all.find((w) => w.slug === s)).filter((w) => w && w.slug !== item.slug && w.slug !== next?.slug);
 
   return (
     <article>
@@ -52,7 +59,7 @@ export default async function WorkItemPage({ params }: Props) {
         <Breadcrumb items={[{ label: "Work", href: "/work" }, { label: item.kind }]} />
         <h1 className="font-display mt-8 max-w-4xl text-balance text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">{item.title}</h1>
         <p className="text-pretty mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">{item.summary}</p>
-        <dl className="mt-10 grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-5 text-sm lg:grid-cols-4">
           {[
             ["Type", item.kind],
             ["Organisation", item.organisation],
@@ -69,24 +76,29 @@ export default async function WorkItemPage({ params }: Props) {
         </dl>
       </header>
 
-      {item.metrics.length > 0 && (
-        <section className="container-shell" aria-labelledby="figures">
-          <p id="figures" className="eyebrow mb-4 text-muted">
-            {item.metrics.some((m) => m.before || m.after) ? "Key figures" : "Context figures"}
-          </p>
-          <MetricGrid metrics={item.metrics} />
-        </section>
-      )}
-
-      {item.slug === "rupeek-branch-expansion" && (
-        <section className="container-shell mt-12" aria-label="Interactive model of a branch">
-          <div className="max-w-2xl">
-            <BranchModel tone="light" />
+      {hasFigure ? (
+        <section className="container-shell grid gap-10 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-16" aria-label="Model and key figures">
+          <CaseFigure slug={item.slug} />
+          <div>
+            <h2 className="font-display mb-5 text-2xl leading-snug">{figuresTitle}</h2>
+            <MetricList metrics={item.metrics} />
+            {evidenceBesideFigure && (
+              <div className="mt-6">
+                <EvidenceBoundary>{item.evidence}</EvidenceBoundary>
+              </div>
+            )}
           </div>
         </section>
+      ) : (
+        item.metrics.length > 0 && (
+          <section className="container-shell" aria-labelledby="figures">
+            <h2 id="figures" className="font-display mb-5 text-2xl leading-snug">{figuresTitle}</h2>
+            <MetricGrid metrics={item.metrics} />
+          </section>
+        )
       )}
 
-      <div className="container-shell mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-20">
+      <div className="container-shell mt-16 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-20">
         <div>
           {item.decision && (
             <div className="mb-10 max-w-2xl">
@@ -98,7 +110,7 @@ export default async function WorkItemPage({ params }: Props) {
         </div>
 
         <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">
-          {item.evidence && <EvidenceBoundary>{item.evidence}</EvidenceBoundary>}
+          {item.evidence && !evidenceBesideFigure && <EvidenceBoundary>{item.evidence}</EvidenceBoundary>}
           {item.tools.length > 0 && (
             <div>
               <p className="eyebrow text-muted">Tools & methods</p>
@@ -132,7 +144,7 @@ export default async function WorkItemPage({ params }: Props) {
           )}
           {item.files.length > 0 && files.length === 0 && (
             <p className="text-sm leading-6 text-muted">
-              Project files available on request — <Link href="/contact" className="underline-link">get in touch</Link>.
+              Project files available on request. <Link href="/contact" className="underline-link">Get in touch</Link>.
             </p>
           )}
         </aside>

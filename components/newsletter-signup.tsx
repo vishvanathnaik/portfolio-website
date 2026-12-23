@@ -71,7 +71,7 @@ export function NewsletterSignup({
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} aria-describedby={`${id}-status`}>
+    <form className={dark ? "[color-scheme:dark]" : undefined} onSubmit={onSubmit} noValidate={false} aria-describedby={`${id}-status`}>
       <div className={variant ==="full" ? "grid gap-4 sm:grid-cols-2" : "grid gap-3 sm:grid-cols-[1fr_auto]"}>
         {variant === "full" && (
           <div>
@@ -115,7 +115,7 @@ export function NewsletterSignup({
           ["both", "Both"],
         ].map(([value, label]) => (
           <label key={value} className="inline-flex min-h-8 cursor-pointer items-center gap-2">
-            <input type="radio" name="language" value={value} defaultChecked={value === "en"} className="accent-forest" />
+            <input type="radio" name="language" value={value} defaultChecked={value === "en"} className={dark ? "accent-sage-light" : "accent-forest"} />
             {label}
           </label>
         ))}
@@ -128,7 +128,7 @@ export function NewsletterSignup({
       </div>
 
       <label className={`mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 ${muted}`}>
-        <input type="checkbox" name="consent" required className="mt-1.5 accent-forest" />
+        <input type="checkbox" name="consent" required className={`mt-1.5 ${dark ? "accent-sage-light" : "accent-forest"}`} />
         <span>
           I agree to receive the weekly newsletter by email. I can unsubscribe at any time. Details in the{" "}
           <Link href="/privacy" className="underline-link">privacy policy</Link>.

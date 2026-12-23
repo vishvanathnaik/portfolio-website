@@ -37,7 +37,7 @@ files:
 
 ## Problem
 
-Guyana's oil economy is growing faster than almost any other. The harder question is whether that revenue becomes lasting capability — productive firms, skills, services and resilience — or just faster spending.
+Guyana's oil economy is growing faster than almost any other. The harder question is whether that revenue becomes lasting capability (productive firms, skills, services and resilience) or just faster spending.
 
 ## Context
 
@@ -47,10 +47,10 @@ The context figures above show scale and momentum. On their own they do not prov
 
 Four lenses structure the analysis:
 
-- **Commercial opportunity** — does investment build productivity, competitive firms, supplier capability and non-oil exports?
-- **Public value** — links to skills, services, inclusion, affordability and measurable outcomes.
-- **Long-term resilience** — protecting fiscal buffers while building diversification, climate resilience, institutions and data quality.
-- **Program delivery** — sequenced workstreams, governance, stage gates and operating controls.
+- **Commercial opportunity.** Does investment build productivity, competitive firms, supplier capability and non-oil exports?
+- **Public value.** Links to skills, services, inclusion, affordability and measurable outcomes.
+- **Long-term resilience.** Protecting fiscal buffers while building diversification, climate resilience, institutions and data quality.
+- **Program delivery.** Sequenced workstreams, governance, stage gates and operating controls.
 
 ## Implementation
 

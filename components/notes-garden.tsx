@@ -29,6 +29,7 @@ export function NotesGarden({ items, initialTopic = "All" }: { items: GardenItem
 
   return (
     <div>
+      {items.length > 6 && (<>
       <div className="grid gap-4 md:grid-cols-[auto_1fr] md:items-center md:gap-x-6">
         <span className="eyebrow text-muted">Topic</span>
         <FilterChips label="Filter notes by topic" options={topics} active={topic} onChange={setTopic} />
@@ -38,6 +39,7 @@ export function NotesGarden({ items, initialTopic = "All" }: { items: GardenItem
       <p className="mt-5 text-sm text-muted" aria-live="polite">
         {visible.length} {visible.length === 1 ? "note" : "notes"}
       </p>
+      </>)}
       <ul className="mt-4 grid gap-px border-y border-line bg-line md:grid-cols-2 lg:grid-cols-3">
         {visible.map((note) => (
           <li key={note.slug} className="bg-paper">

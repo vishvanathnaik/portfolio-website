@@ -193,6 +193,28 @@ export function MetricGrid({ metrics }: { metrics: Metric[] }) {
   );
 }
 
+/* Compact figures for use beside a case-study model. */
+export function MetricList({ metrics }: { metrics: Metric[] }) {
+  return (
+    <ul>
+      {metrics.map((metric) => (
+        <li key={metric.label} className="border-t border-line py-4">
+          <p className="text-muted">{metric.label}</p>
+          <p className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4">
+            <span className="font-display tnum text-2xl leading-snug text-forest">{metric.value}</span>
+            {metric.before && metric.after && (
+              <span className="tnum text-[0.95rem]">
+                {metric.before} to {metric.after}
+              </span>
+            )}
+          </p>
+          {metric.note && <p className="mt-1 text-sm text-muted">{metric.note}</p>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function EvidenceBoundary({ children }: { children: React.ReactNode }) {
   return (
     <aside className="rounded-lg bg-paper-deep px-5 py-4" aria-label="What this is based on">

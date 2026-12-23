@@ -34,7 +34,7 @@ export default function WritingPage() {
     <>
       <PageIntro
         title="Essays on sustainability, systems and how we live."
-        intro="Long-form writing on climate innovation, economics and industry — and on mindfulness, philosophy and conscious living. Sources are listed with every piece."
+        intro="Long-form writing on climate innovation, economics and industry, and on mindfulness, philosophy and conscious living. Sources are listed with every piece."
       />
 
       <nav className="container-shell pb-10" aria-label="More to read">
@@ -58,8 +58,7 @@ export default function WritingPage() {
       {planned.length > 0 && (
         <section className="container-shell mt-20 grid gap-10 md:grid-cols-[16rem_1fr]" aria-labelledby="on-the-desk">
           <div>
-            <p className="eyebrow text-forest">On the desk</p>
-            <h2 id="on-the-desk" className="font-display mt-3 text-2xl">Essays in progress</h2>
+            <h2 id="on-the-desk" className="font-display text-2xl">Essays in progress</h2>
             <p className="mt-3 text-[0.95rem] leading-7 text-muted">Working titles. They’ll change.</p>
           </div>
           <ul className="border-t border-line">
@@ -76,22 +75,20 @@ export default function WritingPage() {
         </section>
       )}
 
+      {used.size > 1 && (
       <section className="container-shell mt-20 grid gap-10 border-t border-line pt-8 md:grid-cols-[16rem_1fr]" aria-labelledby="categories">
         <h2 id="categories" className="eyebrow text-forest">Categories</h2>
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
-          {writingCategories.map((c) => (
+          {writingCategories.filter((c) => used.has(c)).map((c) => (
             <li key={c}>
-              {used.has(c) ? (
-                <Link href={`/writing/category/${categorySlug(c)}`} className="font-display text-xl underline-link">
+              <Link href={`/writing/category/${categorySlug(c)}`} className="font-display text-xl underline-link">
                   {c}
                 </Link>
-              ) : (
-                <span className="font-display text-xl text-muted/70">{c}</span>
-              )}
             </li>
           ))}
         </ul>
       </section>
+      )}
 
       <section className="container-shell mt-20 grid gap-8 bg-paper-deep p-6 md:grid-cols-[1fr_1.2fr] md:p-10" aria-label="Newsletter">
         <div>

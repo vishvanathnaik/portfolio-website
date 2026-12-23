@@ -33,6 +33,7 @@ export function WritingIndex({ items, categories }: { items: WritingIndexItem[];
 
   return (
     <div>
+      {items.length > 5 && (<>
       <div className="grid gap-5 md:grid-cols-[18rem_1fr] md:items-start">
         <label className="relative block">
           <span className="sr-only">Search writing</span>
@@ -51,6 +52,7 @@ export function WritingIndex({ items, categories }: { items: WritingIndexItem[];
         {visible.length} {visible.length === 1 ? "essay" : "essays"}
         {query && ` matching “${query}”`}
       </p>
+      </>)}
       <div className="mt-4 border-t border-line">
         {visible.map((item) => (
           <EntryRow

@@ -51,24 +51,24 @@ An independent operations case study built on a synthetic van-level dataset. The
 
 The study followed DMAIC:
 
-1. **Define** — treat departure reliability as the operating constraint and set service, labour and safety guardrails.
-2. **Measure** — define van-days, reconcile five process stages and establish a baseline of 3,200 observations.
-3. **Analyze** — trace 60% of dock time to the staging queue. The causal mechanism is presented as a hypothesis to test, not a conclusion.
-4. **Improve** — model a six-week pilot combining readiness-based release, visual staging, flex roles and exception ownership.
-5. **Control** — separate business targets from statistical limits and define a weekly business review, escalation and rollback.
+1. **Define.** Treat departure reliability as the operating constraint and set service, labour and safety guardrails.
+2. **Measure.** Define van-days, reconcile five process stages and establish a baseline of 3,200 observations.
+3. **Analyze.** Trace 60% of dock time to the staging queue. The causal mechanism is presented as a hypothesis to test, not a conclusion.
+4. **Improve.** Model a six-week pilot combining readiness-based release, visual staging, flex roles and exception ownership.
+5. **Control.** Separate business targets from statistical limits and define a weekly business review, escalation and rollback.
 
 ## Implementation
 
-In the baseline model the staging queue accounted for 60% of dock time, the largest controllable contributor. The root causes were a serial queue with one active lane, arrival-order loading, no real-time queue trigger and no assigned peak response.
+In the baseline model the staging queue accounted for 60% of dock time, the largest controllable contributor. Each cause got its own change in the proposed pilot:
 
-The proposed pilot:
+| Cause | Change |
+|---|---|
+| Vans loaded in arrival order | Readiness-based release |
+| One serial queue with one active lane | Route-zone staging |
+| Nobody assigned to the peak | Two reassigned flex roles |
+| No real-time queue trigger | A five-minute exception clock |
 
-- readiness-based release instead of arrival order
-- route-zone staging
-- two reassigned flex roles
-- a five-minute exception clock
-
-Scale-up condition: two stable weeks above the service target and within guardrails before expansion.
+Before expanding, the pilot needs two stable weeks above the service target and within guardrails.
 
 ## Results
 
