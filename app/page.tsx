@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { articlePath } from "@/components/article-view";
 import { BranchModel } from "@/components/branch-model";
-import { CareerTimeline } from "@/components/career-timeline";
 import { ContactLinks } from "@/components/contact-links";
 import { ArrowRight } from "@/components/icons";
 import { illustrations } from "@/components/illustrations";
@@ -117,16 +116,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="container-shell pb-20 md:pb-28" aria-labelledby="career">
-        <SectionHead id="career" title="Where I’ve worked" action={{ label: "Full résumé", href: "/resume" }} />
-        <p className="mt-4 max-w-2xl text-muted">
-          Fintech programs in Bengaluru, then a move to Berlin and hands-on operations. Before that, chemical engineering with a Minor in Management at NIT Karnataka.
-        </p>
-        <div className="mt-10">
-          <CareerTimeline />
-        </div>
       </section>
 
       <section className="bg-paper-deep py-20 md:py-28" aria-labelledby="fit">

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CareerTimeline } from "@/components/career-timeline";
 import { ContactLinks } from "@/components/contact-links";
-import { SectionHead } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "About",
@@ -51,18 +49,11 @@ export default function AboutPage() {
             Then two years as a Junior Program Manager at <strong>Rupeek</strong>. Branches could only serve about 15 customers a day, and the data showed why: every loan tied up a machine for around two hours. We went from three machines per branch to five, and throughput went to 25. <Link href="/work/rupeek-branch-expansion">Here’s how that worked.</Link>
           </p>
           <p>
-            Then I moved to Berlin and worked on the floor. I ran a strawberry stall for <strong>Karls Erdbeeren</strong>, picked groceries at <strong>Wolt Market</strong> and sorted parcels at <strong>GLS</strong>. At Wolt I also <Link href="/work/wolt-peak-hour-picking">redesigned the peak-hour picking workflow</Link>. You see things there that a dashboard doesn’t show.
+            Then I moved to Berlin and worked on the floor. I ran a strawberry stall for <strong>Karls Erdbeeren</strong>, picked groceries at <strong>Wolt Market</strong> and sorted parcels at <strong>GLS</strong>. At Wolt I also <Link href="/work/wolt-peak-hour-picking">redesigned the peak-hour picking workflow</Link>. You see things there that a dashboard doesn’t show. The full history is in my <Link href="/resume">résumé</Link>.
           </p>
           <p>
             On the side I build <Link href="/work">case studies</Link> and <Link href="/writing">write</Link>, mostly about sustainability and energy. It’s the same question at a bigger scale: where is the system stuck, and what would actually move it?
           </p>
-        </div>
-      </section>
-
-      <section className="container-shell mt-20 md:mt-28" aria-labelledby="timeline">
-        <SectionHead id="timeline" title="The timeline" action={{ label: "Full résumé", href: "/resume" }} />
-        <div className="mt-10">
-          <CareerTimeline />
         </div>
       </section>
 
