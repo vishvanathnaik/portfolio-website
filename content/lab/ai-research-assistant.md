@@ -3,7 +3,7 @@ title: "AI-assisted research assistant"
 summary: "How can AI speed up research synthesis while keeping source quality, human judgment and traceability?"
 labStatus: "planned"
 stack: ["LLM", "Prompt systems", "Source tracking"]
-order: 5
+order: 6
 date: "2026-07-01"
 status: "published"
 evidenceNote: "Concept stage."

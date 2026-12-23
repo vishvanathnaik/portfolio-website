@@ -19,8 +19,8 @@ export function FilterChips({
           type="button"
           onClick={() => onChange(option)}
           aria-pressed={active === option}
-          className={`min-h-9 border px-3 font-mono text-[0.7rem] transition-colors ${
-            active === option ? "border-forest bg-forest text-paper" : "border-line text-muted hover:border-ink hover:text-ink"
+          className={`min-h-10 rounded-md border px-3 text-sm transition-colors ${
+            active === option ? "border-forest bg-forest text-paper" : "border-line text-muted hover:border-line hover:text-ink"
           }`}
         >
           {option}

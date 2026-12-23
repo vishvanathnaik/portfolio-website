@@ -57,7 +57,7 @@ Positioning line: *Exploring sustainability, technology and the systems that sha
 | Bilingual | One file per language, linked by `translationKey`; German routes under `/de/…` only when a German file exists | No empty translated pages; correct `hreflang` alternates. |
 | Newsletter | Brevo via server route `/api/newsletter/subscribe`, double opt-in | API key never reaches the browser; consent recorded as contact attributes. |
 | Analytics | GA4, loaded **only after consent** | German/EU consent rules. |
-| Fonts | Self-hosted via Fontsource: Newsreader (serif), IBM Plex Sans, IBM Plex Mono | Keeps Plex identity, adds an editorial serif, no third-party font requests. |
+| Fonts (superseded, see DESIGN_SYSTEM.md) | Self-hosted via Fontsource: Newsreader (serif), IBM Plex Sans, IBM Plex Mono | Keeps Plex identity, adds an editorial serif, no third-party font requests. |
 | Old URLs | Permanent redirects (`/projects` → `/work`, `/blog` & `/notes` etc.) | Keeps existing links and search equity. |
 | Photography | Optional `image` field; typographic layouts work without photos | No stock photos invented; add own photography over time. |
 

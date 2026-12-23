@@ -33,16 +33,23 @@ export default function WritingPage() {
   return (
     <>
       <PageIntro
-        label="Writing"
         title="Essays on sustainability, systems and how we live."
         intro="Long-form writing on climate innovation, economics and industry — and on mindfulness, philosophy and conscious living. Sources are listed with every piece."
       />
+
+      <nav className="container-shell pb-10" aria-label="More to read">
+        <p className="max-w-2xl text-muted">
+          Shorter pieces live in the <Link href="/field-notes" className="underline-link text-ink">field notes</Link>, books on the{" "}
+          <Link href="/reading" className="underline-link text-ink">reading</Link> page, and the weekly letter in the{" "}
+          <Link href="/newsletter" className="underline-link text-ink">newsletter</Link>.
+        </p>
+      </nav>
 
       <section className="container-shell" aria-label="Essays">
         {items.length > 0 ? (
           <WritingIndex items={items} categories={writingCategories.filter((c) => used.has(c))} />
         ) : (
-          <div className="border-t border-ink pt-8">
+          <div className="border-t border-line pt-8">
             <p className="max-w-xl text-muted">No essays are published yet. The first ones are below, in progress.</p>
           </div>
         )}
@@ -58,7 +65,7 @@ export default function WritingPage() {
           <ul className="border-t border-line">
             {planned.map((a) => (
               <li key={a.slug} className="border-b border-line py-6">
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
+                <p className="text-sm text-muted">
                   <span className="text-forest">{a.category}</span> · Writing in progress
                 </p>
                 <p className="font-display mt-2 text-xl leading-snug md:text-2xl">{a.title}</p>
@@ -69,7 +76,7 @@ export default function WritingPage() {
         </section>
       )}
 
-      <section className="container-shell mt-20 grid gap-10 border-t border-ink pt-8 md:grid-cols-[16rem_1fr]" aria-labelledby="categories">
+      <section className="container-shell mt-20 grid gap-10 border-t border-line pt-8 md:grid-cols-[16rem_1fr]" aria-labelledby="categories">
         <h2 id="categories" className="eyebrow text-forest">Categories</h2>
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
           {writingCategories.map((c) => (

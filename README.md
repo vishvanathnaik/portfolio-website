@@ -7,8 +7,7 @@ Personal editorial platform: case studies, essays, field notes, a systems lab an
 - Next.js 16 with the App Router
 - React 19 and TypeScript
 - Tailwind CSS 4
-- Framer Motion for restrained reveal transitions
-- Self-hosted fonts (Fontsource): Newsreader, IBM Plex Sans, IBM Plex Mono
+- Self-hosted fonts (Fontsource): Archivo, and Newsreader for essays
 - Markdown content via unified/remark
 - Vercel-ready deployment configuration
 

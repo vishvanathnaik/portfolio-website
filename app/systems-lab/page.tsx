@@ -14,7 +14,6 @@ export default function LabPage() {
   return (
     <>
       <PageIntro
-        label="Systems lab"
         title="Things I'm building, and how they work."
         intro="Technical experiments in automation, research tooling and operations. Every entry is labelled planned, in development or shipped, and only shipped work claims results."
       >
@@ -24,13 +23,12 @@ export default function LabPage() {
           <li className="flex items-center gap-2"><LabBadge status="planned" /> an idea with a plan</li>
         </ul>
       </PageIntro>
-      <section className="container-shell border-t border-ink" aria-label="Lab entries">
-        {items.map((item, index) => (
-          <article key={item.slug} className="group grid gap-6 border-b border-line py-9 md:grid-cols-[4rem_1fr_16rem] md:gap-10">
-            <p className="font-mono text-xs text-forest">{String(index + 1).padStart(2, "0")}</p>
+      <section className="container-shell border-t border-line" aria-label="Lab entries">
+        {items.map((item) => (
+          <article key={item.slug} className="group grid gap-6 border-b border-line py-9 md:grid-cols-[1fr_16rem] md:gap-10">
             <div>
               <LabBadge status={item.labStatus} />
-              <h2 className="font-display mt-4 text-balance text-[1.7rem] leading-snug md:text-3xl">
+              <h2 className="font-display mt-4 text-balance text-[1.4rem] leading-snug md:text-2xl">
                 <Link href={`/systems-lab/${item.slug}`} className="group-hover:text-forest">
                   {item.title}
                 </Link>

@@ -29,9 +29,8 @@ export default function WorkPage() {
   return (
     <>
       <PageIntro
-        label="Work"
         title="Case studies from operations, programs and research."
-        intro="Professional work and independent case studies. Each one says what's real, what's modelled and what's still a hypothesis."
+        intro="Professional work and independent case studies. Each one says what’s real, what’s modelled and what’s still a guess."
       >
         <p className="mt-6 text-[0.95rem] text-muted">
           Looking for help on a project? See <Link href="/services" className="underline-link text-ink">services</Link> or the{" "}

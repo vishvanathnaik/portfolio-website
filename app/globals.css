@@ -2,33 +2,35 @@
 
 @theme inline {
   --font-serif: "Newsreader Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans Variable", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --color-paper: #f7f3ea;
-  --color-paper-deep: #eee8db;
-  --color-ink: #23251f;
-  --color-muted: #5e625a;
-  --color-forest: #1f3d2b;
-  --color-forest-soft: #2e5440;
-  --color-sage: #8a9a7b;
-  --color-sage-light: #dce3d3;
-  --color-clay: #9a5b34;
-  --color-line: #dad3c4;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-paper: #ffffff;
+  --color-paper-deep: #eef3ef;
+  --color-ink: #11211a;
+  --color-muted: #4f5d56;
+  --color-forest: #0f4a35;
+  --color-forest-soft: #1b6449;
+  --color-sage: #7f9a8b;
+  --color-sage-light: #d3e3d9;
+  /* Amber marks the constraint: the step that sets the pace. Never decoration. */
+  --color-amber: #ffb727;
+  --color-clay: #8a5200;
+  --color-line: #d3dcd6;
 }
 
 :root {
   color-scheme: light;
-  --paper: #f7f3ea;
-  --ink: #23251f;
-  --muted: #5e625a;
-  --forest: #1f3d2b;
-  --sage: #8a9a7b;
-  --line: #dad3c4;
+  --paper: #ffffff;
+  --ink: #11211a;
+  --muted: #4f5d56;
+  --forest: #0f4a35;
+  --sage: #7f9a8b;
+  --line: #d3dcd6;
   /* Illustration palette (used by components/illustrations.tsx) */
-  --leaf: #2e5440;
-  --sun: #c98a3c;
-  --stone: #8a9a7b;
-  --lime: #dce3d3;
+  --leaf: #1b6449;
+  --sun: #e09a10;
+  --stone: #7f9a8b;
+  --lime: #d3e3d9;
 }
 
 * {
@@ -72,6 +74,11 @@ body {
   outline-offset: 4px;
 }
 
+/* A green ring disappears on green, so dark sections use a light one. */
+.bg-forest :focus-visible {
+  outline-color: #ffffff;
+}
+
 .container-shell {
   width: min(100% - 2rem, 76rem);
   margin-inline: auto;
@@ -84,19 +91,27 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-serif);
-  font-optical-sizing: auto;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-sans);
+  font-stretch: 110%;
+  font-weight: 640;
+  letter-spacing: -0.022em;
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: 1rem;
+  font-weight: 640;
   line-height: 1.5;
-  text-transform: uppercase;
+}
+
+h2.eyebrow {
+  font-size: 1.35rem;
+  font-stretch: 110%;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
 .text-balance {
@@ -146,12 +161,19 @@ body {
   text-decoration-color: currentColor;
 }
 
+/* Essays and newsletter issues are set in a serif for long reading. */
+.essay .prose {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.65;
+}
+
 /* Long-form prose */
 .prose {
   min-width: 0;
   max-width: 42rem;
-  font-size: 1.125rem;
-  line-height: 1.78;
+  font-size: 1.0938rem;
+  line-height: 1.72;
   color: var(--ink);
 }
 
@@ -161,21 +183,26 @@ body {
 
 .prose h2,
 .prose h3 {
-  font-family: var(--font-serif);
-  font-weight: 450;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-stretch: 110%;
+  font-weight: 640;
+  letter-spacing: -0.018em;
   line-height: 1.2;
   scroll-margin-top: 6rem;
 }
 
 .prose h2 {
   margin-top: 2.4em;
-  font-size: 1.85rem;
+  font-size: 1.55rem;
 }
 
 .prose h3 {
   margin-top: 1.9em;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
+}
+
+.prose > :first-child {
+  margin-top: 0;
 }
 
 .prose h2 + *,
@@ -224,8 +251,7 @@ body {
 }
 
 .prose ol > li::marker {
-  font-family: var(--font-mono);
-  font-size: 0.85em;
+  font-size: 0.95em;
   color: var(--muted);
 }
 
@@ -246,14 +272,14 @@ body {
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: #ece6d8;
+  background: #e3ebe5;
   padding: 0.1em 0.35em;
 }
 
 .prose pre {
   overflow-x: auto;
-  background: #23251f;
-  color: #f7f3ea;
+  background: #11211a;
+  color: #eef3ef;
   padding: 1.25rem;
   font-size: 0.875rem;
   line-height: 1.6;
@@ -285,11 +311,8 @@ body {
 }
 
 .prose th {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
+  font-weight: 640;
   color: var(--muted);
 }
 
@@ -319,4 +342,13 @@ body {
   .no-print {
     display: none !important;
   }
+}
+
+/* "No machine" label in the branch model: amber on green, dark amber on light. */
+.text-amber-label[data-tone="dark"] {
+  color: #ffcb66;
+}
+
+.text-amber-label[data-tone="light"] {
+  color: var(--color-clay);
 }

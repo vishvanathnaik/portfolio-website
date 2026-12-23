@@ -35,7 +35,7 @@ export default async function LabItemPage({ params }: Props) {
         <div className="mt-8">
           <LabBadge status={item.labStatus} />
         </div>
-        <h1 className="font-display mt-5 max-w-4xl text-balance text-[clamp(2.3rem,5vw,4rem)] leading-[1.05]">{item.title}</h1>
+        <h1 className="font-display mt-5 max-w-4xl text-balance text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">{item.title}</h1>
         <p className="text-pretty mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">{item.summary}</p>
       </header>
 
@@ -57,7 +57,7 @@ export default async function LabItemPage({ params }: Props) {
             <TagList tags={item.stack} label="Stack" />
           </div>
           {item.repo && (
-            <a href={item.repo} target="_blank" rel="noopener noreferrer" className="editorial-link font-mono text-xs">
+            <a href={item.repo} target="_blank" rel="noopener noreferrer" className="editorial-link text-sm">
               Source on GitHub <ArrowUpRight />
             </a>
           )}

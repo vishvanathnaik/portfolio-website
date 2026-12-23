@@ -1,160 +1,102 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CareerTimeline } from "@/components/career-timeline";
 import { ContactLinks } from "@/components/contact-links";
-import { Reveal } from "@/components/reveal";
 import { SectionHead } from "@/components/ui";
-import { experience } from "@/data/experience";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Vishvanath Naik: chemical engineer by education, operations and program professional by experience, and an independent writer on sustainability, systems and conscious living in Berlin.",
+    "Vishvanath Naik studied chemical engineering at NIT Karnataka, ran programs at a Bengaluru fintech and moved to Berlin to work in operations. He writes about sustainability and systems.",
   alternates: { canonical: "/about" },
 };
 
 const principles = [
-  ["Start with the question", "Define the decision, audience and constraint before choosing a method or tool."],
-  ["Look across the system", "Connect customer behaviour, operational reality and commercial context — not just one metric."],
-  ["Make insight usable", "Turn research into a clear recommendation, an owner and a next step."],
+  ["Start with the decision", "What needs to be decided, by whom, and what’s in the way? The method comes after that."],
+  ["Look for the constraint", "Most steps in a process aren’t the problem. One usually is, and speeding up the others doesn’t help."],
+  ["Test before you scale", "Change one thing, measure it, keep it if it works. Know in advance when you’d roll it back."],
+  ["Leave something usable", "A clear recommendation, an owner and a next step."],
 ];
 
 const learning = [
-  ["German", "A2, working towards B1 — so this site and the newsletter can be properly bilingual."],
-  ["Power BI", "Adding to Excel, SQL, Python and Tableau for analytics work."],
-  ["Digital marketing & SEO", "Learning by building: this site, its newsletter and its measurement are the project."],
-  ["Writing in public", "Essays, field notes and a weekly newsletter on sustainability and conscious living."],
+  ["German", "A2, working toward B1."],
+  ["Digital marketing", "A HubSpot Academy course, plus learning by building: this site and its newsletter are the project."],
+  ["AI in everyday work", "Reusable workflows with the ChatGPT and Claude APIs for research, tracking and reporting."],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <header className="container-shell grid gap-12 pb-16 pt-16 md:pt-24 lg:grid-cols-[1fr_16rem] lg:gap-20">
-        <Reveal>
-          <p className="eyebrow text-forest">About</p>
-          <h1 className="font-display mt-5 max-w-3xl text-balance text-[clamp(2.5rem,5.5vw,4.5rem)] leading-[1.04]">
-            Systems thinker. Practical operator. Lifelong student.
-          </h1>
+      <header className="container-shell grid items-end gap-10 pb-14 pt-16 md:pt-24 lg:grid-cols-[1fr_16rem] lg:gap-20">
+        <div>
+          <h1 className="font-display max-w-3xl text-balance text-[clamp(2.1rem,4.4vw,3.6rem)] leading-[1.04]">Chemical engineer by degree, operations by experience.</h1>
           <p className="text-pretty mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">
-            I’m Vishvanath — a chemical engineering graduate from NITK Surathkal, now based in Berlin. I’ve worked in market research, program management and frontline operations, and I write about sustainability, technology, economics and how we live.
+            I’m Vishvanath. I studied chemical engineering, ran programs at a fintech in Bengaluru, and now I’m in Berlin looking for my next role in operations, programs, supply chain or analytics.
           </p>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <Image
-            src="/profile-photo.png"
-            alt="Portrait of Vishvanath Naik"
-            width={284}
-            height={284}
-            priority
-            className="aspect-square w-48 object-cover grayscale-[15%] lg:w-full"
-          />
-          <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">Berlin, Germany</p>
-        </Reveal>
+        </div>
+        <Image src="/profile-photo.png" alt="Portrait of Vishvanath Naik" width={284} height={284} priority className="aspect-square w-48 rounded-full object-cover lg:w-full" />
       </header>
 
-      <section className="container-shell grid gap-10 border-t border-ink pt-8 md:grid-cols-[16rem_1fr] md:gap-16" aria-labelledby="story">
-        <h2 id="story" className="eyebrow text-forest">The story</h2>
+      <section className="container-shell grid gap-6 border-t border-line pt-10 md:grid-cols-[16rem_1fr] md:gap-12" aria-labelledby="story">
+        <h2 id="story" className="font-display text-xl">How I got here</h2>
         <div className="prose">
           <p>
-            Chemical engineering taught me to break complex problems into parts, work with imperfect information, and balance performance against real constraints. My final-year project used a neural network to control nonlinear reactors.
+            Chemical engineering teaches you to look at a plant as one connected system. Material goes in, something slows it down, and the whole plant runs at the speed of that one step. I did my B.Tech at <strong>NIT Karnataka</strong> with a Minor in Management. The same thinking works surprisingly well on branches, stores and delivery networks.
           </p>
           <p>
-            At <strong>Dime Klear</strong>, an early-stage water-filtration startup, I moved closer to the commercial side: industry analysis, competitor research and customer segmentation for a technology that still had to find its market.
+            An internship at <strong>Dime Klear</strong>, an early-stage water-filtration startup, was my first look at the commercial side. The technology was good. Who needed it, and how do you explain it to them?
           </p>
           <p>
-            As a <strong>Junior Program Manager at Rupeek</strong> in Bengaluru, I coordinated a branch equipment rollout, found the bottleneck that was holding throughput back, ran customer research and reported to management on risks and next steps.
+            Then two years as a Junior Program Manager at <strong>Rupeek</strong>. Branches could only serve about 15 customers a day, and the data showed why: every loan tied up a machine for around two hours. We went from three machines per branch to five, and throughput went to 25. <Link href="/work/rupeek-branch-expansion">Here’s how that worked.</Link>
           </p>
           <p>
-            In Berlin, at <strong>Wolt Market</strong>, I worked on the frontline of quick commerce and redesigned the peak-hour picking workflow. Strategy and customer promises only matter if they hold up in daily execution.
+            Then I moved to Berlin and worked on the floor. I ran a strawberry stall for <strong>Karls Erdbeeren</strong>, picked groceries at <strong>Wolt Market</strong> and sorted parcels at <strong>GLS</strong>. At Wolt I also <Link href="/work/wolt-peak-hour-picking">redesigned the peak-hour picking workflow</Link>. You see things there that a dashboard doesn’t show.
           </p>
           <p>
-            Alongside this I build independent case studies — a{" "}
-            <Link href="/work/last-mile-delivery">last-mile delivery program</Link>, an{" "}
-            <Link href="/work/guyana-economic-transformation">energy-led economic transformation</Link> — and write. This site is where those threads meet: the professional work, the research, and the bigger questions about sustainability and how we choose to live.
+            On the side I build <Link href="/work">case studies</Link> and <Link href="/writing">write</Link>, mostly about sustainability and energy. It’s the same question at a bigger scale: where is the system stuck, and what would actually move it?
           </p>
         </div>
       </section>
 
-      <section className="container-shell mt-20 grid gap-10 border-t border-ink pt-8 md:grid-cols-[16rem_1fr] md:gap-16" aria-labelledby="interests">
-        <h2 id="interests" className="eyebrow text-forest">What I’m curious about</h2>
-        <div>
-          <p className="font-display max-w-2xl text-2xl leading-snug md:text-[1.75rem]">
-            How technology, economics and human behaviour shape a more sustainable future — from industrial systems and climate innovation to mindfulness and conscious living.
-          </p>
-          <p className="mt-6 max-w-2xl leading-7 text-muted">
-            Research interests: climate innovation · circular economy · energy transitions · industrial systems · economics · AI and automation in operations · cities and society · psychology and philosophy of everyday life.
-          </p>
+      <section className="container-shell mt-20 md:mt-28" aria-labelledby="timeline">
+        <SectionHead id="timeline" title="The timeline" action={{ label: "Full résumé", href: "/resume" }} />
+        <div className="mt-10">
+          <CareerTimeline />
         </div>
       </section>
 
-      <section className="container-shell mt-20" aria-labelledby="experience">
-        <SectionHead id="experience" label="Experience" title="Programs, research and frontline operations." action={{ label: "Résumé", href: "/resume" }} />
-        <ol className="mt-2">
-          {experience.map((item) => (
-            <li key={item.company} className="grid gap-3 border-b border-line py-7 md:grid-cols-[16rem_1fr] md:gap-16">
-              <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-                <p>{item.period}</p>
-                <p className="mt-1">{item.location}</p>
-              </div>
-              <div>
-                <h3 className="font-display text-2xl">
-                  {item.role}, {item.company}
-                </h3>
-                <ul className="mt-3 max-w-2xl space-y-2 leading-7 text-muted">
-                  {item.details.map((d) => (
-                    <li key={d}>{d}</li>
-                  ))}
-                </ul>
-                {item.caseStudy && (
-                  <Link href={`/work/${item.caseStudy}`} className="editorial-link mt-4 font-mono text-xs">
-                    Read the case study →
-                  </Link>
-                )}
-              </div>
-            </li>
-          ))}
-          <li className="grid gap-3 border-b border-line py-7 md:grid-cols-[16rem_1fr] md:gap-16">
-            <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-              <p>2018 – 2022</p>
-              <p className="mt-1">Surathkal</p>
-            </div>
-            <div>
-              <h3 className="font-display text-2xl">B.Tech, Chemical Engineering</h3>
-              <p className="mt-3 leading-7 text-muted">National Institute of Technology Karnataka (NITK), Surathkal</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section className="container-shell mt-20 grid gap-12 md:grid-cols-2" aria-label="Approach and learning">
+      <section className="container-shell mt-20 grid gap-14 md:mt-28 md:grid-cols-2" aria-label="Approach and learning">
         <div>
-          <p className="eyebrow border-t border-ink pt-5 text-forest">How I work</p>
-          <ol className="mt-4">
-            {principles.map(([title, text], i) => (
-              <li key={title} className="border-b border-line py-5">
-                <p className="font-mono text-[0.7rem] text-forest">0{i + 1}</p>
-                <p className="font-display mt-1 text-xl">{title}</p>
-                <p className="mt-1 leading-7 text-muted">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <p className="eyebrow border-t border-ink pt-5 text-forest">Learning now</p>
-          <dl className="mt-4">
-            {learning.map(([title, text]) => (
-              <div key={title} className="border-b border-line py-5">
-                <dt className="font-display text-xl">{title}</dt>
+          <h2 className="font-display text-2xl">How I work</h2>
+          <dl className="mt-5">
+            {principles.map(([title, text]) => (
+              <div key={title} className="border-t border-line py-5">
+                <dt className="font-semibold">{title}</dt>
                 <dd className="mt-1 leading-7 text-muted">{text}</dd>
               </div>
             ))}
           </dl>
         </div>
+        <div>
+          <h2 className="font-display text-2xl">What I’m learning</h2>
+          <dl className="mt-5">
+            {learning.map(([title, text]) => (
+              <div key={title} className="border-t border-line py-5">
+                <dt className="font-semibold">{title}</dt>
+                <dd className="mt-1 leading-7 text-muted">{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="border-t border-line pt-5 leading-7 text-muted">
+            See also <Link href="/now" className="underline-link text-ink">what I’m doing now</Link> and <Link href="/reading" className="underline-link text-ink">what I’m reading</Link>.
+          </p>
+        </div>
       </section>
 
-      <section className="container-shell mt-20 border-t border-ink pt-8" aria-labelledby="links">
-        <h2 id="links" className="eyebrow text-forest">Find me</h2>
-        <div className="mt-6">
+      <section className="container-shell mt-20 border-t border-line pt-10" aria-labelledby="links">
+        <h2 id="links" className="font-display text-2xl">Say hello</h2>
+        <div className="mt-5">
           <ContactLinks />
         </div>
       </section>

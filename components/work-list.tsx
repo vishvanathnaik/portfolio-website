@@ -24,10 +24,10 @@ export function WorkList({ items }: { items: WorkListItem[] }) {
   return (
     <div>
       <FilterChips label="Filter work by domain" options={domains} active={active} onChange={setActive} />
-      <p className="mt-4 font-mono text-[0.7rem] text-muted" aria-live="polite">
+      <p className="mt-4 text-sm text-muted" aria-live="polite">
         {visible.length} {visible.length === 1 ? "entry" : "entries"}
       </p>
-      <div className="mt-4 border-t border-ink">
+      <div className="mt-4 border-t border-line">
         {visible.map((item) => (
           <EntryRow
             key={item.slug}
@@ -47,7 +47,7 @@ export function WorkList({ items }: { items: WorkListItem[] }) {
               item.headline ? (
                 <div>
                   <p className="font-display text-3xl leading-none text-forest">{item.headline.value}</p>
-                  <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">{item.headline.label}</p>
+                  <p className="mt-2 text-sm text-muted">{item.headline.label}</p>
                 </div>
               ) : null
             }

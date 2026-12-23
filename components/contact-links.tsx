@@ -10,10 +10,10 @@ export function ContactLinks({ stacked = false }: { stacked?: boolean }) {
             href={link.href}
             target={link.external ? "_blank" : undefined}
             rel={link.external ? "noopener noreferrer" : undefined}
-            className={stacked ? "group flex min-h-16 items-center justify-between gap-4 font-display text-2xl hover:text-forest" : "editorial-link font-mono text-sm font-medium"}
+            className={stacked ? "group flex min-h-16 items-center justify-between gap-4 font-display text-2xl hover:text-forest" : "editorial-link text-sm font-medium"}
           >
             {link.label}
-            {stacked && link.label === "Email" && <span className="hidden font-mono text-xs text-muted sm:inline">naik.vishvanath.17@gmail.com</span>}
+            {stacked && link.label === "Email" && <span className="hidden text-sm text-muted sm:inline">naik.vishvanath.17@gmail.com</span>}
             <ArrowUpRight />
           </a>
         </li>

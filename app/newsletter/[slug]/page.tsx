@@ -33,21 +33,21 @@ export default async function IssuePage({ params }: Props) {
   return (
     <article lang={issue.lang} className="container-shell pt-12 md:pt-16">
       <Breadcrumb items={[{ label: "Newsletter", href: "/newsletter" }, { label: `No. ${String(issue.issue).padStart(3, "0")}` }]} />
-      <p className="mt-8 font-mono text-xs uppercase tracking-[0.08em] text-muted">{formatDate(issue.date, issue.lang)}</p>
-      <h1 className="font-display mt-3 max-w-3xl text-balance text-[clamp(2.3rem,5vw,4rem)] leading-[1.05]">{issue.title}</h1>
+      <p className="mt-8 text-sm text-muted">{formatDate(issue.date, issue.lang)}</p>
+      <h1 className="font-display mt-3 max-w-3xl text-balance text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">{issue.title}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">{issue.intro}</p>
-      <div className="mt-10 border-t border-ink pt-8">
-        <RichBody markdown={issue.body} lang={issue.lang} />
+      <div className="mt-10 border-t border-line pt-8">
+        <RichBody essay markdown={issue.body} lang={issue.lang} />
       </div>
 
       {features.length > 0 && (
         <section className="mt-14" aria-labelledby="features">
-          <h2 id="features" className="eyebrow border-t border-ink pt-5 text-forest">In this issue</h2>
+          <h2 id="features" className="eyebrow border-t border-line pt-5 text-forest">In this issue</h2>
           <ul>
             {features.map((a) => (
               <li key={a!.slug} className="border-b border-line py-6">
                 <Link href={articlePath(a!)} className="group block max-w-2xl">
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-forest">
+                  <p className="text-sm text-forest">
                     {a!.category} · {a!.readingMinutes} min
                   </p>
                   <p className="font-display mt-2 text-2xl leading-snug group-hover:text-forest">{a!.title}</p>
@@ -61,7 +61,7 @@ export default async function IssuePage({ params }: Props) {
 
       {notes.length > 0 && (
         <section className="mt-14" aria-labelledby="notes">
-          <h2 id="notes" className="eyebrow border-t border-ink pt-5 text-forest">From the garden</h2>
+          <h2 id="notes" className="eyebrow border-t border-line pt-5 text-forest">From the garden</h2>
           <ul>
             {notes.map((n) => (
               <li key={n!.slug} className="border-b border-line py-5">

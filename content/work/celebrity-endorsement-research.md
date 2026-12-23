@@ -1,6 +1,6 @@
 ---
 title: "Celebrity Endorsement and Consumer Buying Behaviour"
-summary: "Independent survey research on how celebrity endorsements influence consumers' purchase confidence."
+summary: "Undergraduate research on how celebrity endorsements influence consumers' purchasing decisions."
 kind: "Research"
 domains: ["Market Research", "Marketing", "Analytics"]
 year: ""

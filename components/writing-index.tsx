@@ -42,16 +42,16 @@ export function WritingIndex({ items, categories }: { items: WritingIndexItem[];
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search essays"
-            className="min-h-11 w-full border border-line bg-transparent pl-10 pr-3 text-[0.95rem] outline-none focus:border-forest"
+            className="min-h-11 w-full rounded-md border border-line bg-transparent pl-10 pr-3 text-[0.95rem] outline-none focus:border-forest"
           />
         </label>
         <FilterChips label="Filter by category" options={["All", ...categories]} active={category} onChange={setCategory} />
       </div>
-      <p className="mt-5 font-mono text-[0.7rem] text-muted" aria-live="polite">
+      <p className="mt-5 text-sm text-muted" aria-live="polite">
         {visible.length} {visible.length === 1 ? "essay" : "essays"}
         {query && ` matching “${query}”`}
       </p>
-      <div className="mt-4 border-t border-ink">
+      <div className="mt-4 border-t border-line">
         {visible.map((item) => (
           <EntryRow
             key={item.href}

@@ -1,10 +1,10 @@
 ---
 title: "Market Research for a Water-Filtration Startup"
-summary: "Industry, competitor and customer analysis for an early-stage nanotube-based water-filtration startup."
+summary: "Customer, competitor and market analysis for an early-stage water-filtration startup, delivered as a strategic positioning brief."
 kind: "Experience"
 domains: ["Market Research", "Marketing", "Sustainability"]
 year: "2021"
-period: "May 2021 – Jul 2021"
+period: "May 2021 to Jul 2021"
 organisation: "Dime Klear Pvt. Ltd., Mangalore"
 role: "Marketing Intern"
 featured: false
@@ -26,4 +26,4 @@ Dime Klear was an early-stage startup building nanotube-based water filtration. 
 
 ## Results
 
-The analysis fed into the startup's marketing and outreach work.
+I delivered a strategic positioning brief and technical product communication, which fed into the startup's marketing and outreach.

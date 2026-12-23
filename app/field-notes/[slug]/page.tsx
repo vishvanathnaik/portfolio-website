@@ -39,15 +39,15 @@ export default async function NotePage({ params }: Props) {
       <Breadcrumb items={[{ label: "Field notes", href: "/field-notes" }, { label: note.type }]} />
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
         <GrowthBadge stage={note.growth} />
-        <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">{note.topics.join(" · ")}</span>
+        <span className="text-sm text-muted">{note.topics.join(" · ")}</span>
         {(note.updated || note.date) && (
-          <span className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
+          <span className="text-sm text-muted">
             {note.updated ? `Tended ${formatDate(note.updated)}` : `Planted ${formatDate(note.date)}`}
           </span>
         )}
       </div>
-      <h1 className="font-display mt-6 max-w-3xl text-balance text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.08]">{note.title}</h1>
-      <div className="mt-10 border-t border-ink pt-8">
+      <h1 className="font-display mt-6 max-w-3xl text-balance text-[clamp(2rem,3.8vw,3.1rem)] leading-[1.08]">{note.title}</h1>
+      <div className="mt-10 border-t border-line pt-8">
         <Prose html={html} />
       </div>
       {related.length > 0 && (

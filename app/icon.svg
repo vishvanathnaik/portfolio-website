@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#202522"/>
-  <text x="32" y="40" text-anchor="middle" font-family="monospace" font-size="25" font-weight="600" fill="#F5F3EE">VN</text>
+  <rect width="64" height="64" rx="12" fill="#0f4a35"/>
+  <rect x="10" y="26" width="12" height="12" rx="2" fill="#d3e3d9"/>
+  <rect x="26" y="26" width="12" height="12" rx="2" fill="#ffb727"/>
+  <rect x="42" y="26" width="12" height="12" rx="2" fill="#d3e3d9"/>
 </svg>

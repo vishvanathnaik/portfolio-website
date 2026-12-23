@@ -1,11 +1,11 @@
 ---
 title: "Guyana's Resource-Led Economic Transformation"
-summary: "How Guyana can turn petroleum revenue into commercial capability, public value and long-term resilience — a scenario model comparing three investment pathways."
+summary: "How Guyana can turn petroleum revenue into commercial capability, public value and long-term resilience, with an Excel scenario model comparing three investment pathways."
 kind: "Case study"
-domains: ["Strategy", "Economics", "Sustainability", "Analytics"]
+domains: ["Strategy", "Sustainability", "Analytics"]
 year: "2026"
 featured: true
-order: 2
+order: 4
 status: "published"
 date: "2026-07-24"
 evidence: "Uses only public sources. The scenarios, scoring coefficients, triggers and recommendations are my own design. They are not government policy, an ExxonMobil plan, investment advice or a forecast."

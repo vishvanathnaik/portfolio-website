@@ -27,7 +27,7 @@ export function ShareLinks({ url, title }: { url: string; title: string }) {
   return (
     <div>
       <p className="eyebrow text-muted">Share</p>
-      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {links.map((link) => (
           <li key={link.label}>
             <a

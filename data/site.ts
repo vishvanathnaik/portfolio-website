@@ -7,23 +7,27 @@ export type SiteLink = {
 export const site = {
   name: "Vishvanath Naik",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://vishvanathnaik.com").replace(/\/$/, ""),
-  positioning: "Exploring sustainability, technology and the systems that shape our world.",
+  positioning: "I find the step that’s holding everything up.",
   supporting:
-    "Engineer by education. Operator by experience. Curious about how technology, economics and human behaviour shape a more sustainable future.",
+    "I’m Vishvanath, a chemical engineer who moved into operations. Two years as a Junior Program Manager at Rupeek Fintech, then hands-on work in Berlin across quick commerce, retail and parcel logistics.",
   description:
-    "Vishvanath Naik — engineer, operator and independent writer in Berlin, exploring sustainability, technology, economics and conscious living. Case studies, essays, field notes and a weekly newsletter.",
+    "Vishvanath Naik is an operations and program professional in Berlin with a chemical engineering degree from NIT Karnataka. Case studies, résumé, essays and a weekly newsletter on sustainability.",
+  availability: "Open to operations, program, supply chain and analytics roles. Based in Berlin, happy to relocate.",
   location: "Berlin, Germany",
   email: "naik.vishvanath.17@gmail.com",
   locale: "en_GB",
 };
 
+/** The résumé PDF offered for download. Replace public/resume.pdf to update it. */
+export const cv = { href: "/resume.pdf", fileName: "Vishvanath_Naik_CV.pdf" };
+
 export const primaryNav: SiteLink[] = [
   { label: "Work", href: "/work" },
+  { label: "Résumé", href: "/resume" },
   { label: "Writing", href: "/writing" },
-  { label: "Field Notes", href: "/field-notes" },
   { label: "Systems Lab", href: "/systems-lab" },
-  { label: "Reading", href: "/reading" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const siteLinks: SiteLink[] = [

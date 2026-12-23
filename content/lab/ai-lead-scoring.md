@@ -3,7 +3,7 @@ title: "AI marketing automation: inbound lead scoring"
 summary: "A planned workflow that scores and routes inbound leads, built with free tools to show how AI fits into everyday marketing operations."
 labStatus: "planned"
 stack: ["Free-tier tools", "CRM workflow", "LLM classification"]
-order: 4
+order: 5
 date: "2026-12-07"
 status: "published"
 evidenceNote: "Planned. No results yet."

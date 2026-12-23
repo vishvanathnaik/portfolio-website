@@ -113,10 +113,10 @@ export function Analytics() {
             <Link href="/privacy" className="underline-link">Privacy</Link>
           </p>
           <div className="mt-4 flex gap-3">
-            <button type="button" onClick={() => writeConsent("granted")} className="min-h-11 bg-forest px-5 font-mono text-xs uppercase tracking-[0.1em] text-paper hover:bg-forest-soft">
+            <button type="button" onClick={() => writeConsent("granted")} className="min-h-11 bg-forest px-5 text-base font-semibold text-paper hover:bg-forest-soft">
               Accept
             </button>
-            <button type="button" onClick={() => writeConsent("denied")} className="min-h-11 border border-line px-5 font-mono text-xs uppercase tracking-[0.1em] hover:border-ink">
+            <button type="button" onClick={() => writeConsent("denied")} className="min-h-11 border border-line px-5 text-sm hover:border-line">
               Decline
             </button>
           </div>

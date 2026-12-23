@@ -35,20 +35,20 @@ export function NotesGarden({ items, initialTopic = "All" }: { items: GardenItem
         <span className="eyebrow text-muted">Stage</span>
         <FilterChips label="Filter notes by growth stage" options={stages} active={stage} onChange={setStage} />
       </div>
-      <p className="mt-5 font-mono text-[0.7rem] text-muted" aria-live="polite">
+      <p className="mt-5 text-sm text-muted" aria-live="polite">
         {visible.length} {visible.length === 1 ? "note" : "notes"}
       </p>
-      <ul className="mt-4 grid gap-px border-y border-ink bg-line md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid gap-px border-y border-line bg-line md:grid-cols-2 lg:grid-cols-3">
         {visible.map((note) => (
           <li key={note.slug} className="bg-paper">
             <Link href={`/field-notes/${note.slug}`} className="group flex h-full flex-col p-6 md:p-7">
               <div className="flex items-center justify-between gap-3">
                 <GrowthBadge stage={note.growth} />
-                <span className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">{note.type}</span>
+                <span className="text-sm text-muted">{note.type}</span>
               </div>
               <h2 className="font-display mt-5 text-balance text-[1.45rem] leading-snug group-hover:text-forest">{note.title}</h2>
               <p className="mt-3 flex-1 text-[0.95rem] leading-7 text-muted">{note.excerpt}</p>
-              <p className="mt-5 font-mono text-[0.68rem] text-muted">
+              <p className="mt-5 text-sm text-muted">
                 {note.topics.join(" · ")}
                 {note.dateLabel && ` — ${note.dateLabel}`}
               </p>

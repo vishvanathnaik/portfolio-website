@@ -1,37 +1,48 @@
 ---
 title: "Branch Capacity Expansion Program"
-summary: "Coordinating the cross-functional rollout of gold-testing equipment as part of a five-branch loan-capacity expansion — and finding the bottleneck that held throughput back."
+summary: "Why three machines per branch weren't enough, and how two more took daily throughput from 15 to 25 customers across three new gold-loan branches."
 kind: "Experience"
-domains: ["Program Management", "Operations", "Market Research"]
+domains: ["Program Management", "Operations", "Analytics", "Market Research"]
 year: "2022–24"
-period: "Jul 2022 – Jan 2024"
+period: "Jun 2022 to Jun 2024"
 organisation: "Rupeek Fintech, Bengaluru"
 role: "Junior Program Manager"
-featured: false
-order: 4
+featured: true
+order: 1
 status: "published"
-date: "2024-01-31"
+date: "2024-06-30"
+updated: "2026-12-23"
 metrics:
-  - label: "Daily throughput per branch"
-    before: "12 customers"
-    after: "18 customers"
-    value: "≈ +50%"
-  - label: "Rollout scope"
-    value: "3 branches · 2 machines each"
-tools: ["Excel", "SQL", "Jira", "Customer interviews", "Structured questionnaires", "KPI reporting"]
+  - label: "Customers per branch, per day"
+    before: "15"
+    after: "25"
+    value: "+67%"
+  - label: "Automated machines per branch"
+    before: "3"
+    after: "5"
+    value: "+2"
+  - label: "Rollout"
+    value: "3 new branches"
+tools: ["SQL", "Advanced Excel", "Tableau", "Power BI", "CRM data", "Process mapping", "SOPs", "Customer interviews"]
+related: ["wolt-peak-hour-picking", "last-mile-delivery"]
 ---
 
 ## Context
 
-Rupeek is a fintech lender offering gold-backed loans. As Junior Program Manager I worked across branch operations, customer research and management reporting.
+Rupeek is a fintech lender offering loans against gold. I was a Junior Program Manager for two years, working between branch operations, customer research and management reporting while the company expanded to three new branches.
+
+## Problem
+
+A branch could serve about 15 customers a day. Where was the limit? CRM, SQL and Tableau data pointed to one step: each loan tied up an automated gold-loan machine for about two hours. With three machines per branch, nothing else in the process could make the day go faster.
 
 ## Implementation
 
-- Coordinated the cross-functional rollout of gold-testing equipment to three additional branches (two machines per branch) as part of a broader five-branch loan-capacity expansion.
-- Diagnosed a technical equipment bottleneck that was limiting throughput.
-- Ran customer interviews and structured questionnaires, and translated the findings into process and service recommendations.
-- Tracked KPIs and prepared management reporting on risks, actions and next steps.
+- Coordinated the rollout of two additional automated machines per branch, from three to five.
+- Worked across Operations, Customer Experience and KYC teams on dependencies and escalations, tracking milestones, risks, actions and next steps for leadership.
+- Automated recurring management reporting and maintained Excel and Power BI dashboards, so teams could see variances and bottlenecks every day.
+- Wrote SOPs, process-flow diagrams and tracking sheets to standardise the workflow.
+- Designed questionnaires and ran customer interviews to find friction in the branch loan journey, and turned the feedback into workflow and service improvements.
 
 ## Results
 
-Once the equipment bottleneck was resolved, daily throughput rose by about 50% — from 12 to 18 customers per branch.
+Daily throughput rose from 15 to 25 customers per branch, a 67% increase, which strengthened Rupeek's position against traditional gold-loan lenders.

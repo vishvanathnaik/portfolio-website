@@ -26,7 +26,6 @@ export function SiteHeader() {
       <nav className="container-shell flex h-16 items-center justify-between gap-6 md:h-[4.5rem]" aria-label="Primary">
         <Link href="/" className="group flex items-baseline gap-2" aria-label="Vishvanath Naik, home">
           <span className="font-display text-[1.35rem] leading-none tracking-[-0.02em]">Vishvanath Naik</span>
-          <span className="hidden font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted sm:inline">Berlin</span>
         </Link>
 
         <ul className="hidden items-center gap-6 lg:flex">
@@ -37,7 +36,7 @@ export function SiteHeader() {
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative py-2 font-mono text-[0.7rem] font-medium uppercase tracking-[0.1em] transition-colors hover:text-forest ${active ? "text-ink" : "text-muted"}`}
+                  className={`relative py-2 text-[0.95rem] font-medium transition-colors hover:text-forest ${active ? "text-ink" : "text-muted"}`}
                 >
                   {link.label}
                   {active && <span className="absolute inset-x-0 -bottom-[1.2rem] h-px bg-forest" aria-hidden="true" />}
@@ -49,7 +48,7 @@ export function SiteHeader() {
             <Link
               href="/newsletter"
               aria-current={isActive(pathname, "/newsletter") ? "page" : undefined}
-              className="inline-flex min-h-10 items-center border border-forest bg-forest px-4 font-mono text-[0.7rem] font-medium uppercase tracking-[0.1em] text-paper transition-colors hover:bg-forest-soft"
+              className="inline-flex min-h-10 items-center rounded-md border border-forest bg-forest px-4 text-[0.95rem] font-semibold text-paper transition-colors hover:bg-forest-soft"
             >
               Newsletter
             </Link>

@@ -54,8 +54,8 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <PageIntro label="Writing · Category" title={name} intro={intros[name]} />
-      <section className="container-shell border-t border-ink">
+      <PageIntro title={name} intro={intros[name]} />
+      <section className="container-shell border-t border-line">
         {articles.map((a) => (
           <EntryRow
             key={a.slug}

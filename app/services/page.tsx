@@ -46,11 +46,10 @@ export default function ServicesPage() {
   return (
     <>
       <PageIntro
-        label="Services"
         title="Clearer markets. Stronger operations. Credible impact."
         intro="I help startups and SMEs investigate growth, execution and sustainability questions and turn the evidence into usable decisions. Best fit: climate & energy, urban & mobility, logistics & retail, and industrial SMEs."
       />
-      <section className="container-shell grid gap-px border-y border-ink bg-line md:grid-cols-3" aria-label="Services">
+      <section className="container-shell grid gap-px border-y border-line bg-line md:grid-cols-3" aria-label="Services">
         {services.map((s) => (
           <article key={s.title} className="flex flex-col bg-paper py-8 md:px-7 md:first:pl-0 md:last:pr-0">
             <h2 className="font-display text-2xl leading-snug">{s.title}</h2>
@@ -60,9 +59,9 @@ export default function ServicesPage() {
               ))}
             </ul>
             <div className="mt-8 border-t border-line pt-5">
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">Entry product</p>
+              <p className="text-sm text-muted">Entry product</p>
               <p className="mt-1 font-display text-xl">{s.entry}</p>
-              <p className="mt-1 font-mono text-sm text-forest">
+              <p className="mt-1 text-sm text-forest">
                 {s.price} · <span className="text-muted">{s.scope}</span>
               </p>
               {s.note && <p className="mt-4 text-xs leading-5 text-muted">{s.note}</p>}
@@ -75,16 +74,16 @@ export default function ServicesPage() {
         <ol className="grid gap-px border-y border-line bg-line sm:grid-cols-2">
           {steps.map(([t, d], i) => (
             <li key={t} className="bg-paper py-5 sm:p-5">
-              <p className="font-mono text-[0.7rem] text-forest">0{i + 1}</p>
+              <p className="text-sm text-forest">0{i + 1}</p>
               <p className="font-display mt-1 text-xl">{t}</p>
               <p className="mt-1 text-[0.95rem] leading-7 text-muted">{d}</p>
             </li>
           ))}
         </ol>
       </section>
-      <section className="container-shell mt-20 border-t border-ink pt-8">
+      <section className="container-shell mt-20 border-t border-line pt-8">
         <p className="font-display max-w-2xl text-3xl leading-snug">Tell me what you need to decide, improve or report.</p>
-        <Link href="/contact" className="mt-6 inline-flex min-h-12 items-center gap-3 bg-forest px-6 font-mono text-xs uppercase tracking-[0.1em] text-paper hover:bg-forest-soft">
+        <Link href="/contact" className="mt-6 inline-flex min-h-12 rounded-md items-center gap-3 bg-forest px-6 text-base font-semibold text-paper hover:bg-forest-soft">
           Start a conversation <ArrowRight />
         </Link>
       </section>

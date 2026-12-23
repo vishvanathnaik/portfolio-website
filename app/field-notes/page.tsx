@@ -23,7 +23,6 @@ export default function FieldNotesPage() {
   return (
     <>
       <PageIntro
-        label="Field notes"
         title="Small pieces, loosely joined."
         intro="Working notes, observations and questions. Some are early seedlings, some will grow into essays or projects, and all of them may change as I learn."
       >

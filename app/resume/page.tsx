@@ -1,98 +1,120 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "@/components/icons";
+import { ExperienceList } from "@/components/experience-list";
 import { PageIntro } from "@/components/ui";
-import { experience } from "@/data/experience";
-import { getWork } from "@/lib/content";
+import { education, skills, training } from "@/data/experience";
+import { cv, site } from "@/data/site";
+import { getLabItem, getWork } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Résumé",
-  description: "Résumé of Vishvanath Naik: operations, program management and market research; B.Tech Chemical Engineering, NITK Surathkal.",
+  description:
+    "Résumé of Vishvanath Naik: operations, program management, supply chain and business analytics. B.Tech Chemical Engineering, NIT Karnataka. Berlin, open to relocation.",
   alternates: { canonical: "/resume" },
 };
 
-const skills = [
-  ["Operations & programs", "Process improvement · bottleneck analysis · KPI design · cross-functional coordination · stakeholder reporting"],
-  ["Research & strategy", "Customer interviews · survey design · SWOT, PESTLE, Five Forces, 7Ps · scenario modelling"],
-  ["Analytics & tools", "Excel · SQL · Python · Tableau · Power BI (learning) · Jira · Notion · Asana · MS Project · Google Workspace"],
-  ["Languages", "English (C1) · German (A2, towards B1) · Kannada (native) · Hindi (professional)"],
+/** The projects listed on the CV, in the same order. */
+const projectSlugs = [
+  "last-mile-delivery",
+  "outlet-footwear-inventory-model",
+  "marketplace-operations-improvement",
+  "guyana-economic-transformation",
+  "celebrity-endorsement-research",
 ];
 
+const row = "grid gap-2 border-t border-line py-6 md:grid-cols-[16rem_1fr] md:gap-12";
+const heading = "font-display mb-6 text-[clamp(1.6rem,2.7vw,2.25rem)] leading-tight";
+
 export default function ResumePage() {
-  const projects = getWork().filter((w) => w.kind === "Case study" || w.kind === "Model" || w.kind === "Research");
+  const work = getWork();
+  const projects = projectSlugs.map((slug) => work.find((w) => w.slug === slug)).filter((w) => w !== undefined);
+  const automation = getLabItem("ai-workflow-automation");
+
   return (
     <>
       <PageIntro
-        label="Résumé"
-        title="Operations, programs and research."
-        intro="Chemical engineering graduate with experience across program management in fintech, market research for a cleantech startup and frontline operations in Berlin."
+        title="Operations, programs, supply chain and analytics."
+        intro="Chemical engineering graduate with two years in fintech program management and hands-on operations experience in Berlin since 2025."
       >
-        <a
-          href="/resume.pdf"
-          download
-          className="mt-8 inline-flex min-h-12 items-center gap-3 bg-forest px-6 font-mono text-xs uppercase tracking-[0.1em] text-paper hover:bg-forest-soft"
-        >
-          Download PDF <ArrowUpRight />
-        </a>
+        <div className="no-print mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a href={cv.href} download={cv.fileName} className="inline-flex min-h-12 items-center rounded-md bg-forest px-6 font-semibold text-paper transition-colors hover:bg-forest-soft">
+            Download the PDF
+          </a>
+          <a href={`mailto:${site.email}`} className="underline-link font-medium">Email me</a>
+        </div>
+        <p className="mt-6 max-w-2xl text-muted">{site.availability}</p>
       </PageIntro>
 
-      <section className="container-shell border-t border-ink" aria-labelledby="exp">
-        <h2 id="exp" className="eyebrow pt-5 text-forest">Experience</h2>
-        {experience.map((item) => (
-          <div key={item.company} className="grid gap-3 border-b border-line py-7 md:grid-cols-[16rem_1fr] md:gap-16">
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-              {item.period}
-              <br />
-              {item.location}
-            </p>
-            <div>
-              <h3 className="font-display text-2xl">{item.role}</h3>
-              <p className="text-muted">{item.company}</p>
-              <ul className="mt-3 max-w-2xl list-disc space-y-1.5 pl-5 leading-7 marker:text-sage">
-                {item.details.map((d) => (
-                  <li key={d}>{d}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ))}
+      <section className="container-shell" aria-labelledby="exp">
+        <h2 id="exp" className={heading}>Experience</h2>
+        <ExperienceList />
       </section>
 
-      <section className="container-shell mt-16 border-t border-ink" aria-labelledby="edu">
-        <h2 id="edu" className="eyebrow pt-5 text-forest">Education</h2>
-        <div className="grid gap-3 border-b border-line py-7 md:grid-cols-[16rem_1fr] md:gap-16">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">2018 – 2022</p>
+      <section className="container-shell mt-16" aria-labelledby="proj">
+        <h2 id="proj" className={heading}>Self-directed projects</h2>
+        <ul>
+          {projects.map((p) => (
+            <li key={p.slug} className={row}>
+              <p className="text-[0.95rem] text-muted">{p.domains.slice(0, 2).join(", ")}</p>
+              <div>
+                <Link href={`/work/${p.slug}`} className="font-display text-xl leading-snug hover:text-forest">{p.title}</Link>
+                <p className="mt-1 max-w-2xl leading-7 text-muted">{p.summary}</p>
+              </div>
+            </li>
+          ))}
+          {automation && (
+            <li className={row}>
+              <p className="text-[0.95rem] text-muted">Automation</p>
+              <div>
+                <Link href={`/systems-lab/${automation.slug}`} className="font-display text-xl leading-snug hover:text-forest">{automation.title}</Link>
+                <p className="mt-1 max-w-2xl leading-7 text-muted">{automation.summary}</p>
+              </div>
+            </li>
+          )}
+        </ul>
+      </section>
+
+      <section className="container-shell mt-16" aria-labelledby="skills">
+        <h2 id="skills" className={heading}>Skills and languages</h2>
+        <dl>
+          {skills.map(([k, v]) => (
+            <div key={k} className={row}>
+              <dt className="font-semibold">{k}</dt>
+              <dd className="max-w-2xl leading-7 text-muted">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="container-shell mt-16" aria-labelledby="edu">
+        <h2 id="edu" className={heading}>Education</h2>
+        <div className={row}>
+          <p className="tnum text-[0.95rem] text-muted">{education.period}</p>
           <div>
-            <h3 className="font-display text-2xl">B.Tech, Chemical Engineering</h3>
-            <p className="text-muted">National Institute of Technology Karnataka, Surathkal</p>
+            <h3 className="font-display text-xl leading-snug">{education.degree}</h3>
+            <p className="text-muted">{education.school}</p>
+            <details className="mt-4 max-w-2xl">
+              <summary className="cursor-pointer font-medium text-forest">Relevant coursework</summary>
+              <dl className="mt-3 space-y-4">
+                {education.coursework.map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="font-semibold">{k}</dt>
+                    <dd className="leading-7 text-muted">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           </div>
         </div>
       </section>
 
-      <section className="container-shell mt-16 border-t border-ink" aria-labelledby="proj">
-        <h2 id="proj" className="eyebrow pt-5 text-forest">Selected projects</h2>
-        <ul>
-          {projects.map((p) => (
-            <li key={p.slug} className="grid gap-2 border-b border-line py-5 md:grid-cols-[16rem_1fr] md:gap-16">
-              <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">{p.kind}{p.year && ` · ${p.year}`}</p>
-              <div>
-                <Link href={`/work/${p.slug}`} className="font-display text-xl hover:text-forest">
-                  {p.title}
-                </Link>
-                <p className="mt-1 max-w-2xl text-[0.95rem] leading-7 text-muted">{p.summary}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="container-shell mt-16 border-t border-ink" aria-labelledby="skills">
-        <h2 id="skills" className="eyebrow pt-5 text-forest">Skills</h2>
+      <section className="container-shell mt-16" aria-labelledby="training">
+        <h2 id="training" className={heading}>Training</h2>
         <dl>
-          {skills.map(([k, v]) => (
-            <div key={k} className="grid gap-2 border-b border-line py-5 md:grid-cols-[16rem_1fr] md:gap-16">
-              <dt className="font-display text-xl">{k}</dt>
-              <dd className="leading-7 text-muted">{v}</dd>
+          {training.map(([k, v]) => (
+            <div key={k} className={row}>
+              <dt className="font-semibold">{k}</dt>
+              <dd className="max-w-2xl leading-7 text-muted">{v}</dd>
             </div>
           ))}
         </dl>

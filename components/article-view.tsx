@@ -34,9 +34,9 @@ export async function ArticleView({ article }: { article: Article }) {
             { label: article.category, href: article.lang === "en" ? `/writing/category/${categorySlug(article.category)}` : undefined },
           ]}
         />
-        <h1 className="font-display mt-8 max-w-4xl text-balance text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[1.05]">{article.title}</h1>
-        {article.subtitle && <p className="text-pretty mt-6 max-w-2xl font-display text-xl leading-snug text-muted md:text-2xl">{article.subtitle}</p>}
-        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-ink pt-4 font-mono text-[0.72rem] uppercase tracking-[0.08em] text-muted">
+        <h1 className="font-display mt-8 max-w-4xl text-balance text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">{article.title}</h1>
+        {article.subtitle && <p className="text-pretty mt-6 max-w-2xl text-xl leading-snug text-muted md:text-2xl">{article.subtitle}</p>}
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4 text-sm text-muted">
           <span>
             {t.by} <Link href="/about" className="text-ink hover:text-forest">{article.author}</Link>
           </span>
@@ -73,15 +73,15 @@ export async function ArticleView({ article }: { article: Article }) {
 
       <div className="container-shell mt-12 grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20">
         <div>
-          <RichBody markdown={article.body} lang={article.lang} />
+          <RichBody essay markdown={article.body} lang={article.lang} />
 
           {article.references.length > 0 && (
-            <section className="mt-16 max-w-2xl border-t border-ink pt-6" aria-labelledby="references">
+            <section className="mt-16 max-w-2xl border-t border-line pt-6" aria-labelledby="references">
               <h2 id="references" className="eyebrow text-forest">{t.sources}</h2>
               <ol className="mt-5 space-y-3 text-[0.95rem] leading-6">
                 {article.references.map((ref, i) => (
                   <li key={`${ref.title}-${i}`} className="grid grid-cols-[2rem_1fr]">
-                    <span className="font-mono text-xs text-muted">[{i + 1}]</span>
+                    <span className="text-sm text-muted">[{i + 1}]</span>
                     <span>
                       {ref.url ? (
                         <a href={ref.url} target="_blank" rel="noopener noreferrer" className="underline-link">
@@ -137,14 +137,14 @@ export async function ArticleView({ article }: { article: Article }) {
 
       {related.length > 0 && (
         <section className="container-shell mt-20" aria-labelledby="related">
-          <h2 id="related" className="eyebrow border-t border-ink pt-5 text-forest">{t.related}</h2>
+          <h2 id="related" className="eyebrow border-t border-line pt-5 text-forest">{t.related}</h2>
           <ul className="mt-2 grid gap-x-10 md:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug} className="border-b border-line py-6">
                 <Link href={articlePath(r)} className="group block">
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-forest">{r.category}</p>
+                  <p className="text-sm text-forest">{r.category}</p>
                   <p className="font-display mt-2 text-xl leading-snug group-hover:text-forest">{r.title}</p>
-                  <p className="mt-2 font-mono text-[0.7rem] text-muted">{r.readingMinutes} {t.min}</p>
+                  <p className="mt-2 text-sm text-muted">{r.readingMinutes} {t.min}</p>
                 </Link>
               </li>
             ))}

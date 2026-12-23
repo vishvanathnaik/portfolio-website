@@ -1,242 +1,200 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "@/components/icons";
-import { Reveal } from "@/components/reveal";
-import { EntryRow, GrowthBadge, LabBadge, SectionHead, Tag } from "@/components/ui";
-import { site, siteLinks } from "@/data/site";
-import { formatDate, getArticles, getLab, getNotes, getPlannedArticles, getWork } from "@/lib/content";
+import { articlePath } from "@/components/article-view";
+import { BranchModel } from "@/components/branch-model";
+import { CareerTimeline } from "@/components/career-timeline";
+import { ContactLinks } from "@/components/contact-links";
+import { ArrowRight } from "@/components/icons";
+import { illustrations } from "@/components/illustrations";
+import { BeforeAfter, SectionHead } from "@/components/ui";
+import { cv, site } from "@/data/site";
+import { getArticles, getLabItem } from "@/lib/content";
 
 export const metadata = { alternates: { canonical: "/" } };
 
-const exploring = [
+const results = [
   {
-    title: "Sustainability & climate innovation",
-    detail: "Which climate technologies and business models actually scale — and what the system around them has to change.",
+    figure: "67% more",
+    what: "customers served per branch, per day",
+    before: "15",
+    after: "25",
+    story: "At Rupeek, the data pointed to machine time as the constraint. I coordinated the rollout of two more machines per branch across three new branches.",
+    href: "/work/rupeek-branch-expansion",
+    link: "How the expansion worked",
   },
   {
-    title: "Industrial systems & economics",
-    detail: "Energy transitions, circular economy and resource-led development, read as systems with constraints and feedback loops.",
+    figure: "22% less",
+    what: "time to pick an item at peak hour",
+    before: "23 s",
+    after: "18 s",
+    story: "At Wolt Market in Berlin, I redesigned the picking workflow one change at a time and tested each before keeping it.",
+    href: "/work/wolt-peak-hour-picking",
+    link: "What changed on the floor",
   },
   {
-    title: "Technology & automation",
-    detail: "Practical AI in operations and marketing, built small and documented honestly.",
+    figure: "22% less",
+    what: "dock-to-departure time, in a simulation",
+    before: "14.60 min",
+    after: "11.39 min",
+    story: "An independent case study on synthetic data. One staging queue caused 60% of the delay, so the six-week pilot is modelled around it.",
+    href: "/work/last-mile-delivery",
+    link: "Read the DMAIC study",
+  },
+];
+
+const fit = [
+  {
+    area: "Operations",
+    text: "Bottleneck analysis, process mapping and SOPs, backed by time on the floor in quick commerce, retail and parcels.",
+    proof: { label: "Peak-hour picking at Wolt", href: "/work/wolt-peak-hour-picking" },
   },
   {
-    title: "Mind & conscious living",
-    detail: "Mindfulness, philosophy and psychology — the human side of building a more sustainable life.",
+    area: "Program management",
+    text: "Rollouts across Operations, Customer Experience and KYC teams, with milestones, risks and next steps tracked for leadership.",
+    proof: { label: "Branch expansion at Rupeek", href: "/work/rupeek-branch-expansion" },
+  },
+  {
+    area: "Supply chain",
+    text: "Replenishment, safety stock and reorder points, plus picking, parcel sorting and dangerous-goods handling.",
+    proof: { label: "Inventory and allocation model", href: "/work/outlet-footwear-inventory-model" },
+  },
+  {
+    area: "Business analytics",
+    text: "SQL, Advanced Excel, Power BI and Tableau for KPI reporting, root causes and scenario models. AI workflows where they save real time.",
+    proof: { label: "Decision models in Excel", href: "/systems-lab/operations-models" },
+  },
+  {
+    area: "Research and marketing",
+    text: "Customer interviews, surveys and market analysis, and a bilingual sustainability newsletter I run myself.",
+    proof: { label: "Market research, Dime Klear", href: "/work/dime-klear-market-research" },
   },
 ];
 
 export default function Home() {
-  const articles = getArticles().slice(0, 3);
-  const planned = getPlannedArticles();
-  const work = getWork().filter((w) => w.featured).slice(0, 3);
-  const notes = getNotes().slice(0, 3);
-  const lab = getLab().slice(0, 3);
+  const essay = getArticles()[0];
+  const pipeline = getLabItem("sustainability-newsletter-automation");
+  const Illustration = illustrations.bottleneck;
 
   return (
     <>
-      {/* Hero */}
-      <section className="container-shell grid gap-14 pb-20 pt-16 md:pt-24 lg:grid-cols-[1fr_18rem] lg:gap-20 lg:pb-28">
-        <Reveal>
-          <p className="eyebrow text-forest">Vishvanath Naik · Berlin</p>
-          <h1 className="font-display mt-6 max-w-4xl text-balance text-[clamp(2.6rem,6.5vw,5.6rem)] leading-[1.02]">
-            Exploring sustainability, technology and the <em className="text-forest">systems</em> that shape our world.
-          </h1>
-          <p className="text-pretty mt-8 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">{site.supporting}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <Link href="/writing" className="inline-flex min-h-12 items-center gap-3 bg-forest px-6 font-mono text-xs font-medium uppercase tracking-[0.1em] text-paper transition-colors hover:bg-forest-soft">
-              Read the writing <ArrowRight />
-            </Link>
-            <Link href="/work" className="editorial-link font-mono text-xs font-medium uppercase tracking-[0.1em]">
-              See the work <ArrowRight />
-            </Link>
+      <section className="bg-forest text-paper">
+        <div className="container-shell grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.08fr_1fr] lg:gap-16 lg:py-24">
+          <div>
+            <h1 className="font-display text-balance text-[clamp(2.5rem,5.3vw,4.5rem)] leading-[1.02]">I find the step that’s holding everything up.</h1>
+            <p className="text-pretty mt-7 max-w-xl text-lg leading-8 text-sage-light md:text-xl md:leading-9">{site.supporting}</p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link href="/resume" className="inline-flex min-h-12 items-center gap-3 rounded-md bg-paper px-6 font-semibold text-forest transition-colors hover:bg-sage-light">
+                See my résumé <ArrowRight />
+              </Link>
+              <a href={cv.href} download={cv.fileName} className="underline-link font-medium">
+                Download the PDF
+              </a>
+            </div>
+            <p className="mt-9 max-w-xl text-sage-light">{site.availability}</p>
           </div>
-        </Reveal>
-
-        <Reveal delay={0.08} className="lg:pt-3">
-          <aside className="border-t border-ink pt-5 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <p className="eyebrow text-muted">In short</p>
-            <dl className="mt-5 space-y-4 text-[0.95rem] leading-6">
-              <div>
-                <dt className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">Education</dt>
-                <dd>B.Tech Chemical Engineering, NITK Surathkal</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">Experience</dt>
-                <dd>Program management in fintech; frontline operations in quick commerce</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">Writing about</dt>
-                <dd>Sustainability, economics, technology, conscious living</dd>
-              </div>
-            </dl>
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-5">
-              {siteLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target={link.external ? "_blank" : undefined}
-                    rel={link.external ? "noopener noreferrer" : undefined}
-                    className="editorial-link font-mono text-xs"
-                  >
-                    {link.label} <ArrowUpRight />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
-        </Reveal>
-      </section>
-
-      {/* Exploring */}
-      <section className="border-y border-line bg-paper-deep py-20 md:py-24" aria-labelledby="exploring">
-        <div className="container-shell">
-          <Reveal>
-            <p className="eyebrow text-forest">Currently exploring</p>
-            <h2 id="exploring" className="sr-only">Areas I am currently exploring</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-x-10 md:grid-cols-2 lg:grid-cols-4">
-            {exploring.map((item, index) => (
-              <Reveal key={item.title} delay={index * 0.05}>
-                <div className="border-t border-ink/70 py-6">
-                  <p className="font-mono text-[0.7rem] text-forest">{String(index + 1).padStart(2, "0")}</p>
-                  <h3 className="font-display mt-3 text-xl leading-snug">{item.title}</h3>
-                  <p className="mt-3 text-[0.95rem] leading-7 text-muted">{item.detail}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <BranchModel />
         </div>
       </section>
 
-      {/* Writing */}
-      <section className="container-shell py-20 md:py-28" aria-labelledby="home-writing">
-        <Reveal>
-          <SectionHead id="home-writing" label="Writing" title="Essays on sustainability, systems and how we live." action={{ label: "All writing", href: "/writing" }} />
-        </Reveal>
-        {articles.length > 0 ? (
-          <div>
-            {articles.map((article) => (
-              <EntryRow
-                key={article.slug}
-                href={`/writing/${article.slug}`}
-                meta={
-                  <>
-                    <span className="text-forest">{article.category}</span>
-                    <span>{formatDate(article.date)}</span>
-                    <span>{article.readingMinutes} min read</span>
-                  </>
-                }
-                title={article.title}
-                excerpt={article.subtitle ?? article.excerpt}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-8 grid gap-10 md:grid-cols-[16rem_1fr]">
-            <p className="text-[0.95rem] leading-7 text-muted">
-              The first essays are on the desk. Subscribe to the newsletter to get them as they’re published.
-            </p>
-            <ul>
-              {planned.map((article) => (
-                <li key={article.slug} className="border-b border-line py-5 first:pt-0">
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
-                    <span className="text-forest">{article.category}</span> · In progress
-                  </p>
-                  <p className="font-display mt-2 text-xl leading-snug md:text-2xl">{article.title}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+      <section className="container-shell py-20 md:py-28" aria-labelledby="results">
+        <SectionHead id="results" title="What changed after I found it" action={{ label: "All case studies", href: "/work" }} />
+        <ul className="mt-10">
+          {results.map((r) => (
+            <li key={r.href} className="grid gap-6 border-t border-line py-9 lg:grid-cols-[1.05fr_1fr_1.15fr] lg:gap-12">
+              <div>
+                <p className="font-display text-[2.1rem] leading-none text-forest md:text-[2.5rem]">{r.figure}</p>
+                <p className="mt-3 max-w-[18rem] leading-6 text-muted">{r.what}</p>
+              </div>
+              <div className="max-w-md lg:pt-1">
+                <BeforeAfter before={r.before} after={r.after} />
+              </div>
+              <div>
+                <p className="max-w-xl leading-7">{r.story}</p>
+                <Link href={r.href} className="editorial-link mt-3 font-medium text-forest">
+                  {r.link} <ArrowRight />
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Work */}
-      <section className="bg-forest py-20 text-paper md:py-28" aria-labelledby="home-work">
+      <section className="container-shell pb-20 md:pb-28" aria-labelledby="career">
+        <SectionHead id="career" title="Where I’ve worked" action={{ label: "Full résumé", href: "/resume" }} />
+        <p className="mt-4 max-w-2xl text-muted">
+          Fintech programs in Bengaluru, then a move to Berlin and hands-on operations. Before that, chemical engineering with a Minor in Management at NIT Karnataka.
+        </p>
+        <div className="mt-10">
+          <CareerTimeline />
+        </div>
+      </section>
+
+      <section className="bg-paper-deep py-20 md:py-28" aria-labelledby="fit">
         <div className="container-shell">
-          <Reveal>
-            <div className="flex flex-col gap-4 border-t border-paper/60 pt-5 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="eyebrow text-sage-light/80">Selected work</p>
-                <h2 id="home-work" className="font-display mt-3 max-w-2xl text-balance text-[clamp(1.75rem,3vw,2.5rem)] leading-tight">
-                  Evidence-led case studies in operations, programs and strategy.
-                </h2>
+          <SectionHead id="fit" title="Where I can help a team" />
+          <dl className="mt-8">
+            {fit.map((f) => (
+              <div key={f.area} className="grid gap-2 border-t border-line py-6 md:grid-cols-[15rem_1fr_17rem] md:gap-10">
+                <dt className="font-display text-xl leading-snug">{f.area}</dt>
+                <dd className="max-w-xl leading-7 text-muted">{f.text}</dd>
+                <dd>
+                  <Link href={f.proof.href} className="editorial-link font-medium text-forest">
+                    {f.proof.label} <ArrowRight />
+                  </Link>
+                </dd>
               </div>
-              <Link href="/work" className="editorial-link w-fit font-mono text-xs font-medium uppercase tracking-[0.1em]">
-                All work <ArrowRight />
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="container-shell py-20 md:py-28" aria-labelledby="writing">
+        <SectionHead id="writing" title="I write about the same thing, at a bigger scale" action={{ label: "All writing", href: "/writing" }} />
+        <p className="mt-4 max-w-2xl text-muted">
+          Why is change so slow when so much of the technology already exists? My essays and weekly newsletter look at sustainability as a problem of systems, economics and human behaviour.
+        </p>
+        <div className="mt-10 grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+          {essay && (
+            <Link href={articlePath(essay)} className="group block">
+              <div className="rounded-xl bg-paper-deep p-4 sm:p-8">
+                <Illustration className="h-auto w-full" />
+              </div>
+              <h3 className="font-display mt-6 text-2xl leading-snug group-hover:text-forest">{essay.title}</h3>
+              <p className="mt-2 max-w-xl leading-7 text-muted">{essay.excerpt}</p>
+              <p className="mt-3 text-[0.95rem] text-muted">Essay, {essay.readingMinutes} min read</p>
+            </Link>
+          )}
+          <div className="space-y-9">
+            <div>
+              <h3 className="font-display text-xl leading-snug">The weekly newsletter</h3>
+              <p className="mt-2 leading-7 text-muted">One idea a week, in English or German, followed through to something you can use.</p>
+              <Link href="/newsletter" className="editorial-link mt-3 font-medium text-forest">
+                Read issue 1 or subscribe <ArrowRight />
               </Link>
             </div>
-          </Reveal>
-          <div className="mt-10 grid gap-px bg-paper/15 md:grid-cols-3">
-            {work.map((item, index) => (
-              <Reveal key={item.slug} delay={index * 0.06} className="bg-forest">
-                <Link href={`/work/${item.slug}`} className="group flex h-full flex-col py-6 md:px-6 md:first:pl-0">
-                  <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-sage-light/70">
-                    {item.kind} · {item.year}
-                  </p>
-                  <h3 className="font-display mt-4 text-balance text-2xl leading-snug group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 flex-1 text-[0.95rem] leading-7 text-paper/75">{item.summary}</p>
-                  {(() => {
-                    const m = item.metrics.find((x) => x.before || x.after);
-                    return m ? (
-                      <p className="mt-6 border-t border-paper/20 pt-4">
-                        <span className="font-display text-3xl">{m.value}</span>
-                        <span className="ml-3 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-paper/65">{m.label}</span>
-                      </p>
-                    ) : (
-                      <p className="mt-6 border-t border-paper/20 pt-4 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-paper/65">{item.domains.slice(0, 3).join(" · ")}</p>
-                    );
-                  })()}
+            {pipeline && (
+              <div className="border-t border-line pt-9">
+                <h3 className="font-display text-xl leading-snug">How it gets made</h3>
+                <p className="mt-2 leading-7 text-muted">{pipeline.summary}</p>
+                <Link href={`/systems-lab/${pipeline.slug}`} className="editorial-link mt-3 font-medium text-forest">
+                  See the pipeline <ArrowRight />
                 </Link>
-              </Reveal>
-            ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Field notes + Lab */}
-      <section className="container-shell grid gap-16 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <Reveal>
-            <SectionHead label="Field notes" title="Small pieces, loosely joined." action={{ label: "The garden", href: "/field-notes" }} />
-          </Reveal>
-          <ul>
-            {notes.map((note) => (
-              <li key={note.slug} className="border-b border-line">
-                <Link href={`/field-notes/${note.slug}`} className="group block py-6">
-                  <div className="flex items-center justify-between gap-4">
-                    <GrowthBadge stage={note.growth} />
-                    <span className="font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">{note.type}</span>
-                  </div>
-                  <p className="font-display mt-3 text-xl leading-snug group-hover:text-forest">{note.title}</p>
-                  <p className="mt-2 text-[0.95rem] leading-7 text-muted">{note.excerpt}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <Reveal>
-            <SectionHead label="Systems lab" title="Things I'm building, labelled honestly." action={{ label: "The lab", href: "/systems-lab" }} />
-          </Reveal>
-          <ul>
-            {lab.map((item) => (
-              <li key={item.slug} className="border-b border-line">
-                <Link href={`/systems-lab/${item.slug}`} className="group block py-6">
-                  <LabBadge status={item.labStatus} />
-                  <p className="font-display mt-3 text-xl leading-snug group-hover:text-forest">{item.title}</p>
-                  <p className="mt-2 text-[0.95rem] leading-7 text-muted">{item.summary}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {item.stack.slice(0, 4).map((s) => (
-                      <Tag key={s}>{s}</Tag>
-                    ))}
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section className="container-shell" aria-labelledby="contact">
+        <div className="grid items-center gap-8 border-t border-line pt-14 sm:grid-cols-[10rem_1fr] md:gap-12">
+          <Image src="/profile-photo.png" alt="Portrait of Vishvanath Naik" width={284} height={284} className="aspect-square w-36 rounded-full object-cover sm:w-40" />
+          <div>
+            <h2 id="contact" className="font-display text-balance text-[clamp(1.6rem,2.7vw,2.25rem)] leading-tight">Got something that’s stuck, or a role to fill?</h2>
+            <p className="mt-3 max-w-xl text-muted">I’m in Berlin and open to relocation. Email is the quickest way to reach me.</p>
+            <div className="mt-5">
+              <ContactLinks />
+            </div>
+          </div>
         </div>
       </section>
     </>

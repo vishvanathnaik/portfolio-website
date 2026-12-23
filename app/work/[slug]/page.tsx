@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight } from "@/components/icons";
+import { BranchModel } from "@/components/branch-model";
 import { Breadcrumb, EvidenceBoundary, JsonLd, MetricGrid, Prose, TagList } from "@/components/ui";
 import { absoluteUrl, site } from "@/data/site";
 import { getWork, getWorkItem } from "@/lib/content";
@@ -49,9 +50,9 @@ export default async function WorkItemPage({ params }: Props) {
     <article>
       <header className="container-shell pb-12 pt-12 md:pt-16">
         <Breadcrumb items={[{ label: "Work", href: "/work" }, { label: item.kind }]} />
-        <h1 className="font-display mt-8 max-w-4xl text-balance text-[clamp(2.4rem,5vw,4.25rem)] leading-[1.05]">{item.title}</h1>
+        <h1 className="font-display mt-8 max-w-4xl text-balance text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">{item.title}</h1>
         <p className="text-pretty mt-6 max-w-2xl text-lg leading-8 text-muted md:text-xl md:leading-9">{item.summary}</p>
-        <dl className="mt-10 grid gap-6 border-t border-ink pt-5 font-mono text-xs sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
           {[
             ["Type", item.kind],
             ["Organisation", item.organisation],
@@ -61,7 +62,7 @@ export default async function WorkItemPage({ params }: Props) {
             .filter(([, v]) => v)
             .map(([k, v]) => (
               <div key={k}>
-                <dt className="uppercase tracking-[0.08em] text-muted">{k}</dt>
+                <dt className="text-muted">{k}</dt>
                 <dd className="mt-1.5 text-[0.85rem] text-ink">{v}</dd>
               </div>
             ))}
@@ -77,12 +78,20 @@ export default async function WorkItemPage({ params }: Props) {
         </section>
       )}
 
+      {item.slug === "rupeek-branch-expansion" && (
+        <section className="container-shell mt-12" aria-label="Interactive model of a branch">
+          <div className="max-w-2xl">
+            <BranchModel tone="light" />
+          </div>
+        </section>
+      )}
+
       <div className="container-shell mt-12 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-20">
         <div>
           {item.decision && (
             <div className="mb-10 max-w-2xl">
               <p className="eyebrow text-forest">The decision</p>
-              <p className="font-display mt-3 text-2xl leading-snug md:text-[1.7rem]">{item.decision}</p>
+              <p className="font-display mt-3 text-2xl leading-snug md:text-[1.4rem]">{item.decision}</p>
             </div>
           )}
           <Prose html={html} />
@@ -112,7 +121,7 @@ export default async function WorkItemPage({ params }: Props) {
                   <li key={file.href} className="border-b border-line">
                     <a href={file.href} download className="flex min-h-12 items-center justify-between gap-3 text-sm hover:text-forest">
                       <span>{file.label}</span>
-                      <span className="flex items-center gap-1.5 font-mono text-[0.68rem] text-muted">
+                      <span className="flex items-center gap-1.5 text-sm text-muted">
                         {file.format} <ArrowUpRight />
                       </span>
                     </a>
@@ -129,7 +138,7 @@ export default async function WorkItemPage({ params }: Props) {
         </aside>
       </div>
 
-      <footer className="container-shell mt-20 grid gap-10 border-t border-ink pt-8 md:grid-cols-2">
+      <footer className="container-shell mt-20 grid gap-10 border-t border-line pt-8 md:grid-cols-2">
         {related.length > 0 ? (
           <div>
             <p className="eyebrow text-muted">Related</p>

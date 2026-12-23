@@ -11,9 +11,9 @@ export default function PrivacyPage() {
   return (
     <section className="container-shell pb-8 pt-16 md:pt-24">
       <p className="eyebrow text-forest">Legal · Datenschutz</p>
-      <h1 className="font-display mt-5 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05]">Privacy</h1>
-      <p className="mt-4 font-mono text-xs text-muted">Last updated {legal.updated}</p>
-      <div className="prose mt-10 border-t border-ink pt-8">
+      <h1 className="font-display mt-5 text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">Privacy</h1>
+      <p className="mt-4 text-sm text-muted">Last updated {legal.updated}</p>
+      <div className="prose mt-10 border-t border-line pt-8">
         <p>
           This is a personal website. I collect as little data as possible. The controller under the GDPR is {legal.name}; contact{" "}
           <a href={`mailto:${legal.email}`}>{legal.email}</a> (full address in the <a href="/impressum">Impressum</a>).

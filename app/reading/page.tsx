@@ -14,22 +14,21 @@ export default async function ReadingPage() {
   return (
     <>
       <PageIntro
-        label="Reading"
         title="Books and papers that change how I see systems."
         intro="Reading notes on systems, organisations, economics, energy and people. These are notes and open questions — not endorsements or final verdicts."
       />
-      <section className="container-shell border-t border-ink" aria-label="Reading list">
+      <section className="container-shell border-t border-line" aria-label="Reading list">
         {items.map((item) => (
           <article key={item.slug} id={item.slug} className="grid gap-6 border-b border-line py-9 md:grid-cols-[14rem_1fr] md:gap-12">
             <div className="space-y-3">
               <GrowthBadge stage={item.growth} />
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.08em] text-muted">
+              <p className="text-sm text-muted">
                 {item.kind}
                 {item.year && ` · ${item.year}`}
               </p>
             </div>
             <div>
-              <h2 className="font-display text-balance text-[1.7rem] leading-snug md:text-3xl">
+              <h2 className="font-display text-balance text-[1.4rem] leading-snug md:text-2xl">
                 {item.url ? (
                   <a href={item.url} target="_blank" rel="noopener noreferrer" className="hover:text-forest">
                     {item.title}

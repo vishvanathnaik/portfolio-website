@@ -12,8 +12,8 @@ export default function ImpressumPage() {
   return (
     <section className="container-shell pb-8 pt-16 md:pt-24">
       <p className="eyebrow text-forest">Legal</p>
-      <h1 className="font-display mt-5 text-[clamp(2.4rem,5vw,4rem)] leading-[1.05]">Impressum</h1>
-      <div className="prose mt-10 border-t border-ink pt-8" lang="de">
+      <h1 className="font-display mt-5 text-[clamp(2.1rem,4.2vw,3.5rem)] leading-[1.05]">Impressum</h1>
+      <div className="prose mt-10 border-t border-line pt-8" lang="de">
         <h2>Angaben gemäß § 5 DDG</h2>
         {legalComplete ? (
           <p>

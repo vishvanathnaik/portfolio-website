@@ -1,5 +1,13 @@
 # Implementation log
 
+## 23 Dec 2026: redesign around operations work, synced to the December 2026 master CV
+
+- New design system (see `DESIGN_SYSTEM.md`), new home page, résumé, about and navigation. All URLs unchanged.
+- CV sync: Rupeek is Jun 2022 to Jun 2024 and 15 to 25 customers per branch (was Jul 2022 to Jan 2024 and 12 to 18). Added GLS, Karls Erdbeeren, the relocation break, training and the Minor in Management. `public/resume.pdf` replaced.
+- Inventory model case study renamed and extended to match the CV; its URL is the same.
+- Systems Lab: added AI workflow automation; the newsletter pipeline is no longer "planned".
+- Removed framer-motion, IBM Plex and the scroll animations.
+
 ## 14 Dec 2026 — merged with the 11 Dec "The World We Build" commit and published
 
 - `main` had moved on (c10b5bd: first essay, Newsletter Issue 1, publication name, six SVG illustrations). Merged it into this design instead of overwriting it.

@@ -13,11 +13,10 @@ export default function ContactPage() {
   return (
     <>
       <PageIntro
-        label="Contact"
         title="Let's talk about a useful question."
         intro="Roles, project work, research collaborations, or a reply to something I wrote — email or LinkedIn is the most reliable way to reach me."
       />
-      <section className="container-shell grid gap-12 border-t border-ink pt-8 md:grid-cols-[16rem_1fr] md:gap-16">
+      <section className="container-shell grid gap-12 border-t border-line pt-8 md:grid-cols-[16rem_1fr] md:gap-16">
         <div>
           <p className="eyebrow text-forest">Location</p>
           <p className="font-display mt-2 text-2xl">Berlin, Germany</p>

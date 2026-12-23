@@ -2,28 +2,28 @@
 title: "Last-Mile Delivery Throughput Optimization"
 summary: "How a five-station delivery network could reduce departure delays while protecting service, labour and safety guardrails."
 kind: "Case study"
-domains: ["Operations", "Program Management", "Analytics"]
+domains: ["Operations", "Supply Chain", "Program Management", "Analytics"]
 year: "2026"
 featured: true
-order: 1
+order: 3
 status: "published"
 date: "2026-07-01"
 evidence: "Independent portfolio simulation. Operating records are synthetic, financial benefits are model outputs, and public sources provide context only. No employer data is included. Modelled results are not forecasts for a live delivery station."
 decision: "Scale the operating changes only after a live validation pilot meets the service and guardrail targets."
 metrics:
-  - label: "Dock-to-departure"
+  - label: "Dock-to-departure, simulated"
     before: "14.60 min"
     after: "11.39 min"
-    value: "−22.0%"
-  - label: "On-time delivery"
+    value: "−22%"
+  - label: "On-time delivery, simulated"
     before: "80.2%"
     after: "95.6%"
     value: "+15.4 pp"
-  - label: "Overtime per van-day"
+  - label: "Overtime per van-day, simulated"
     before: "20.91 h"
     after: "9.99 h"
     value: "−52.2%"
-  - label: "Year-1 net benefit"
+  - label: "Year-1 net benefit, modelled"
     value: "$406K"
     note: "Base case, after attribution"
 tools: ["Excel", "DMAIC", "KPI modelling", "Financial modelling", "PowerPoint", "Word"]

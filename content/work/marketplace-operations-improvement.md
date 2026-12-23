@@ -1,6 +1,6 @@
 ---
 title: "Marketplace Operations Improvement"
-summary: "Mapping a grocery-fulfilment customer journey to find operational bottlenecks, then building a KPI framework and a prioritised set of workflow and customer-experience recommendations."
+summary: "Mapping a quick-commerce grocery-fulfilment customer journey, then building a KPI framework and prioritised workflow and partner-experience recommendations."
 kind: "Case study"
 domains: ["Operations", "Marketing", "Analytics"]
 year: ""

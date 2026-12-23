@@ -56,7 +56,7 @@ export function NewsletterSignup({
   }
 
   const dark = tone === "dark";
-  const field = `min-h-12 w-full border bg-transparent px-4 text-base outline-none transition-colors placeholder:text-current/50 ${
+  const field = `min-h-12 w-full rounded-md border bg-transparent px-4 text-base outline-none transition-colors placeholder:text-current/50 ${
     dark ? "border-paper/30 text-paper focus:border-paper" : "border-line text-ink focus:border-forest"
   }`;
   const muted = dark ? "text-paper/70" : "text-muted";
@@ -72,7 +72,7 @@ export function NewsletterSignup({
 
   return (
     <form onSubmit={onSubmit} noValidate={false} aria-describedby={`${id}-status`}>
-      <div className={variant === "full" ? "grid gap-4 sm:grid-cols-2" : "grid gap-3 sm:grid-cols-[1fr_auto]"}>
+      <div className={variant ==="full" ? "grid gap-4 sm:grid-cols-2" : "grid gap-3 sm:grid-cols-[1fr_auto]"}>
         {variant === "full" && (
           <div>
             <label htmlFor={`${id}-name`} className={`eyebrow mb-2 block ${muted}`}>First name (optional)</label>
@@ -80,7 +80,7 @@ export function NewsletterSignup({
           </div>
         )}
         <div>
-          <label htmlFor={`${id}-email`} className={variant === "full" ? `eyebrow mb-2 block ${muted}` : "sr-only"}>
+          <label htmlFor={`${id}-email`} className={variant ==="full" ? `eyebrow mb-2 block ${muted}` : "sr-only"}>
             Email address
           </label>
           <input
@@ -97,7 +97,7 @@ export function NewsletterSignup({
           <button
             type="submit"
             disabled={state === "submitting"}
-            className={`min-h-12 px-6 font-mono text-xs font-medium uppercase tracking-[0.1em] transition-colors disabled:opacity-60 ${
+            className={`min-h-12 rounded-md px-6 text-base font-semibold transition-colors disabled:opacity-60 ${
               dark ? "bg-paper text-forest hover:bg-sage-light" : "bg-forest text-paper hover:bg-forest-soft"
             }`}
           >
@@ -108,7 +108,7 @@ export function NewsletterSignup({
 
       <fieldset className={`mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm ${muted}`}>
         <legend className="sr-only">Newsletter language</legend>
-        <span className="font-mono text-xs uppercase tracking-[0.1em]" aria-hidden="true">Language</span>
+        <span className="text-sm" aria-hidden="true">Language</span>
         {[
           ["en", "English"],
           ["de", "Deutsch"],
@@ -139,13 +139,13 @@ export function NewsletterSignup({
         <button
           type="submit"
           disabled={state === "submitting"}
-          className="mt-6 min-h-12 w-full bg-forest px-6 font-mono text-xs font-medium uppercase tracking-[0.1em] text-paper transition-colors hover:bg-forest-soft disabled:opacity-60 sm:w-auto"
+          className="mt-6 min-h-12 rounded-md w-full bg-forest px-6 text-base font-semibold text-paper transition-colors hover:bg-forest-soft disabled:opacity-60 sm:w-auto"
         >
-          {state === "submitting" ? "Sending…" : "Subscribe — it's free"}
+          {state === "submitting" ? "Sending…" : "Subscribe for free"}
         </button>
       )}
 
-      <p id={`${id}-status`} aria-live="polite" className={`mt-3 min-h-5 text-sm ${state === "error" ? (dark ? "text-[#f0c9b0]" : "text-clay") : muted}`}>
+      <p id={`${id}-status`} aria-live="polite" className={`mt-3 min-h-5 text-sm ${state ==="error" ? (dark ? "text-amber" : "text-clay") : muted}`}>
         {state === "error" ? message : ""}
         {state === "error" && fallback && (
           <>

@@ -1,13 +1,13 @@
 ---
 title: "This website: a one-person editorial platform"
 summary: "The publishing system behind this site — Markdown content, bilingual articles, RSS, structured data and a consent-first newsletter signup connected to Brevo."
-labStatus: "in-development"
+labStatus: "shipped"
 stack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Markdown (unified/remark)", "Brevo API", "GA4 (consent-gated)", "Vercel"]
 repo: "https://github.com/vishvanathnaik/portfolio-website"
-order: 1
+order: 4
 date: "2026-12-11"
 status: "published"
-evidenceNote: "The code is public in the GitHub repository. The newsletter connection goes live once the Brevo account and its double opt-in template are set up."
+evidenceNote: "The code is on GitHub. The site and the newsletter sign-up are live. Reader numbers aren't published yet."
 workflow:
   - step: "Write"
     detail: "An article is a Markdown file with frontmatter: category, tags, language, references, status."
@@ -37,4 +37,6 @@ browser ──(after consent)──► GA4 events: signup, read depth, category
 
 Done: the content pipeline, bilingual routing, article pages, search and filters, RSS, sitemap, structured data and the newsletter signup endpoint.
 
-Not done yet: connecting a live Brevo list, sending the first issue and publishing the first German translation.
+Also done, in December 2026: the Brevo connection with double opt-in, and a redesign around operations work.
+
+Not done yet: publishing the first German essay.

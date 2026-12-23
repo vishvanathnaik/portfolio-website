@@ -23,6 +23,6 @@ workflow:
 
 - **Last-mile KPI model.** 7,450 synthetic van-day records, data-quality checks, DMAIC analysis, pilot results, financial model and operating controls.
 - **Guyana scenario model.** Three allocation pathways, decision scores, downside sensitivities and triggers.
-- **Outlet inventory model.** Sell-through, weeks of cover, reorder points, size curves and clearance decisions on sample data.
+- **Inventory replenishment and allocation model.** Safety stock, reorder points, reorder quantities, sell-through, weeks of cover and open-to-buy on sample data for 8 stores and 15 SKUs.
 
 The full context for each is in the linked case studies.
