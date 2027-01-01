@@ -291,6 +291,106 @@ export function Rebound({ className }: Props) {
   );
 }
 
+const loopText = {
+  en: {
+    title: "You can only correct what you notice",
+    left: "On autopilot", right: "With a sensor",
+    setting: ["An old setting", "chosen long ago"], same: ["The same result", "every single time"],
+    act: ["You act", "as usual"], see: ["You notice", "what happened"], adjust: ["You adjust", "one thing"],
+  },
+  de: {
+    title: "Korrigieren kannst du nur, was dir auffällt",
+    left: "Auf Autopilot", right: "Mit Sensor",
+    setting: ["Eine alte Einstellung", "vor langer Zeit gewählt"], same: ["Dasselbe Ergebnis", "jedes einzelne Mal"],
+    act: ["Du handelst", "wie immer"], see: ["Du merkst,", "was passiert ist"], adjust: ["Du änderst", "eine Sache"],
+  },
+};
+
+export function NoticingLoop({ className, lang = "en" }: Props & { lang?: "en" | "de" }) {
+  const t = loopText[lang];
+  const R = 104;
+  const cx = 530;
+  const cy = 236;
+  const head = `ill-nl-${lang}`;
+  const arc = (a1: number, a2: number) => {
+    const p = (a: number) => `${(cx + R * Math.cos((a * Math.PI) / 180)).toFixed(1)} ${(cy + R * Math.sin((a * Math.PI) / 180)).toFixed(1)}`;
+    return <path d={`M${p(a1)}A${R} ${R} 0 0 1 ${p(a2)}`} fill="none" stroke={leaf} strokeWidth="4" strokeLinecap="round" markerEnd={`url(#${head}-a)`} />;
+  };
+  const disc = (x: number, y: number, c: string, o: number) => <circle cx={x} cy={y} r="42" fill={c} fillOpacity={o} stroke={c} strokeWidth="2" />;
+  const label = (x: number, y: number, lines: string[], anchor: "start" | "middle" = "middle") => (
+    <>
+      <text x={x} y={y} textAnchor={anchor} fontWeight="600" fill={ink}>{lines[0]}</text>
+      <text x={x} y={y + 18} textAnchor={anchor} fontSize="11.5" fill={quiet}>{lines[1]}</text>
+    </>
+  );
+  return (
+    <svg viewBox="0 0 760 400" role="img" aria-label={t.title} fontSize="13" className={className}>
+      <defs><Head id={`${head}-a`} color={leaf} /><Head id={`${head}-g`} color={stone} /></defs>
+      <Title title={t.title} />
+      <text x="110" y="78" textAnchor="middle" fontWeight="600" fill={quiet}>{t.left}</text>
+      <text x={cx} y="78" textAnchor="middle" fontWeight="600" fill={quiet}>{t.right}</text>
+      <path d="M350 70V376" stroke={stone} strokeWidth="1.25" strokeDasharray="4 4" />
+      <path d="M110 188V236" stroke={stone} strokeWidth="4" strokeLinecap="round" markerEnd={`url(#${head}-g)`} />
+      {disc(110, 136, stone, 0.12)}
+      <g transform="translate(110 136)" {...iconStroke}><circle r="17" /><path d="M0 0L-9 -10" /><path d="M-24 14L-20 11M24 14L20 11M0 -27V-23" /></g>
+      {label(168, 133, t.setting, "start")}
+      {disc(110, 292, stone, 0.12)}
+      <g transform="translate(110 294)" {...iconStroke}><path d="M-20 -6H20L15 16H-15Z" /><path d="M-11 -6L-4 -20M11 -6L4 -20M-6 2V9M0 2V9M6 2V9" /></g>
+      {label(168, 289, t.same, "start")}
+      {arc(-44, 2)}{arc(64, 112)}{arc(178, 232)}
+      {disc(cx, cy - R, leaf, 0.16)}
+      <g transform={`translate(${cx} ${cy - R + 2})`} {...iconStroke}><path d="M-20 -6H20L15 16H-15Z" /><path d="M-11 -6L-4 -20M11 -6L4 -20M-6 2V9M0 2V9M6 2V9" /></g>
+      {label(cx + 58, cy - R - 3, t.act, "start")}
+      {disc(620, 288, sun, 0.22)}
+      <g transform="translate(620 288)" {...iconStroke}><path d="M-24 0Q0 -26 24 0Q0 26 -24 0Z" /><circle r="7" /></g>
+      {label(620, 352, t.see)}
+      {disc(440, 288, leaf, 0.16)}
+      <g transform="translate(440 288)" {...iconStroke}><path d="M-20 -11H20M-20 0H20M-20 11H20" /><circle cx="-8" cy="-11" r="4" fill={ink} /><circle cx="9" r="4" fill={ink} /><circle cx="-2" cy="11" r="4" fill={ink} /></g>
+      {label(440, 352, t.adjust)}
+    </svg>
+  );
+}
+
+const footprintText = {
+  en: {
+    title: "The things we buy weigh more than the way we travel",
+    subtitle: "Average greenhouse gas footprint in Germany, tonnes of CO2e per person per year",
+    labels: ["Other things we buy", "Mobility", "Housing", "Food", "Public infrastructure", "Electricity"],
+    source: "Source: Umweltbundesamt (2025), figures as of 2026. Total: 9.8 tonnes.",
+  },
+  de: {
+    title: "Was wir kaufen, wiegt schwerer als unsere Wege",
+    subtitle: "Durchschnittlicher Treibhausgas-Fußabdruck in Deutschland, Tonnen CO2e pro Person und Jahr",
+    labels: ["Sonstiger Konsum", "Mobilität", "Wohnen", "Ernährung", "Öffentliche Infrastruktur", "Strom"],
+    source: "Quelle: Umweltbundesamt (2025), Stand 2026. Summe: 9,8 Tonnen.",
+  },
+};
+const footprintValues = [2.5, 2.1, 1.9, 1.6, 1.1, 0.6];
+
+export function Footprint({ className, lang = "en" }: Props & { lang?: "en" | "de" }) {
+  const t = footprintText[lang];
+  const x0 = 200;
+  const unit = 190;
+  return (
+    <svg viewBox="0 0 760 352" role="img" aria-label={t.title} fontSize="13" className={className}>
+      <Title title={t.title} subtitle={t.subtitle} />
+      {footprintValues.map((v, i) => {
+        const y = 84 + i * 39;
+        const w = v * unit;
+        return (
+          <g key={t.labels[i]}>
+            <text x={x0 - 14} y={y + 17} textAnchor="end" fontWeight={i === 0 ? 600 : 400} fill={ink}>{t.labels[i]}</text>
+            <path d={`M${x0} ${y}H${x0 + w - 4}a4 4 0 0 1 4 4V${y + 20}a4 4 0 0 1 -4 4H${x0}Z`} fill={i === 0 ? sun : stone} fillOpacity={i === 0 ? 1 : 0.6} />
+            <text x={x0 + w + 10} y={y + 17} fontWeight={i === 0 ? 600 : 400} fill={ink}>{v.toLocaleString(lang === "de" ? "de-DE" : "en-GB")}</text>
+          </g>
+        );
+      })}
+      <path d={`M${x0} 78V309`} stroke={stone} strokeWidth="1.25" />
+      <text x="24" y="336" fontSize="11.5" fill={quiet}>{t.source}</text>
+    </svg>
+  );
+}
+
 export function HeroLandscape({ className }: Props) {
   const turbine = (x: number, base: number, h: number, angle: number) => (
     <g>
@@ -327,4 +427,8 @@ export const illustrations: Record<string, (props: Props) => React.ReactElement>
   "three-forces": ThreeForces,
   "feedback-loops": FeedbackLoops,
   rebound: Rebound,
+  "noticing-loop": NoticingLoop,
+  "noticing-loop-de": (props) => <NoticingLoop {...props} lang="de" />,
+  footprint: Footprint,
+  "footprint-de": (props) => <Footprint {...props} lang="de" />,
 };
